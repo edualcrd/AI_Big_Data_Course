@@ -1,0 +1,553 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "126754b0c3ab4eb127667e4ea7dd6b06",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"boletin-2-pandas-tablas-seleccion-resumenes-y-union\">Bolet\u00edn 2 \u00b7 Pandas: tablas, selecci\u00f3n, res\u00famenes y uni\u00f3n</h1>\n<span class=\"paragraph\"><strong>Machine Learning \u00b7 Unidad 1 \u00b7 Cap\u00edtulo 1.5</strong></span>\n<span class=\"paragraph\">Este bolet\u00edn tiene <strong>10 ejercicios</strong> y sigue el orden del cap\u00edtulo, con el caso\nconductor de TechShop:</span>\n<table>\n<thead>\n<tr>\n<th>Bloque</th>\n<th>Ejercicios</th>\n<th>Tema</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1 \u00b7 Series, tablas y carga</td>\n<td>1 a 3</td>\n<td><code>Series</code>, <code>DataFrame</code>, <code>read_csv</code>, inspecci\u00f3n, <code>loc</code> e <code>iloc</code></td>\n</tr>\n<tr>\n<td>2 \u00b7 Filtrar y transformar</td>\n<td>4 a 6</td>\n<td>condiciones, orden, columnas nuevas, texto y fechas</td>\n</tr>\n<tr>\n<td>3 \u00b7 Faltantes y res\u00famenes</td>\n<td>7 y 8</td>\n<td><code>NaN</code>, imputar o eliminar, <code>groupby</code>, <code>pivot_table</code></td>\n</tr>\n<tr>\n<td>4 \u00b7 Combinar y preparar</td>\n<td>9 y 10</td>\n<td><code>merge</code>, cardinalidad, <code>X</code> e <code>y</code></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">La dificultad <strong>sube poco a poco</strong>: los ejercicios 1 a 3 son b\u00e1sicos y el 10\nrepasa lo anterior.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "fdc600b708a194c60bd93540e92b6c23",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "1649d334472f56a0207fc685c87b100c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"como-trabajar-con-este-boletin\">C\u00f3mo trabajar con este bolet\u00edn</h2>\n<span class=\"paragraph\">Cada ejercicio tiene tres partes:</span>\n<ol>\n<li>Una celda con el <strong>enunciado</strong>.</li>\n<li>Una celda de <strong>c\u00f3digo</strong>, con los datos ya escritos. Escribe tu c\u00f3digo\n   debajo de cada apartado.</li>\n<li>Una celda <strong>\u00abTu respuesta\u00bb</strong>: haz <strong>doble clic</strong> para editarla y escribe tu\n   explicaci\u00f3n.</li>\n</ol>\n<span class=\"paragraph\"><strong>Reglas de marimo.</strong></span>\n<ul>\n<li><strong>Un nombre solo puede crearse en una celda</strong> (variables, funciones e\n  importaciones). Si dos celdas crean el mismo nombre, marimo da error. Usa\n  nombres distintos en cada ejercicio, o empieza el nombre por <code>_</code>\n  (<code>_fila</code>) para que sea privado de esa celda.</li>\n<li><strong>No modifiques</strong> la tabla <code>pedidos</code>. Si necesitas cambiarla, trabaja con\n  una copia: <code>.copy()</code>.</li>\n<li>Muestra los resultados con <code>print()</code>.</li>\n<li>Usa operaciones de Pandas, <strong>sin bucles</strong> sobre las filas.</li>\n<li>La <strong>primera celda</strong> (<code>import marimo as mo</code>) es necesaria: no la borres.</li>\n<li>Antes de entregar, comprueba que <strong>no queda ninguna celda con error</strong>.</li>\n</ul>\n<span class=\"paragraph\"><strong>Qu\u00e9 se valora.</strong> Cada ejercicio punt\u00faa sobre 1 punto: resultado correcto,\nc\u00f3digo <strong>comentado y legible</strong>, y una <strong>justificaci\u00f3n</strong> breve en \u00abTu\nrespuesta\u00bb.</span>\n<span class=\"paragraph\"><strong>Un h\u00e1bito \u00fatil.</strong> Antes de ejecutar, <strong>predice la <code>shape</code></strong> del resultado.</span>\n<span class=\"paragraph\"><strong>Entrega.</strong> Guarda el archivo y s\u00fabelo a la tarea de Moodle. Los apartados\nmarcados <em>Ampliaci\u00f3n (opcional)</em> no son obligatorios.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "0d53685155cf7a0bfbfecdf3252ee498",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"importaciones-y-datos\">Importaciones y datos</h2>\n<span class=\"paragraph\">Esta celda crea la tabla <code>pedidos</code> que usar\u00e1n varios ejercicios: 16 pedidos\nde TechShop. <strong>No la modifiques.</strong> F\u00edjate en que <code>edad_cliente</code> tiene\nvalores que faltan y en que <code>fecha_pedido</code> es texto.</span>\n<table>\n<thead>\n<tr>\n<th>Columna</th>\n<th>Significado</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>id_pedido</code>, <code>fecha_pedido</code></td>\n<td>identificador y fecha del pedido</td>\n</tr>\n<tr>\n<td><code>producto</code>, <code>ciudad</code>, <code>canal</code></td>\n<td>qu\u00e9 se compr\u00f3, d\u00f3nde y por qu\u00e9 canal</td>\n</tr>\n<tr>\n<td><code>cantidad</code>, <code>precio_unitario</code></td>\n<td>unidades y precio de cada una (\u20ac)</td>\n</tr>\n<tr>\n<td><code>edad_cliente</code></td>\n<td>edad del cliente (puede faltar)</td>\n</tr>\n<tr>\n<td><code>devuelto</code></td>\n<td>1 si el pedido se devolvi\u00f3, 0 si no</td>\n</tr>\n</tbody>\n</table></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "beb3601ba20f81815a89bb4f88ef8c6c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "fa2a6f504f6a57dc5f8af750630dc8c7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-1-series-tablas-y-carga\">Bloque 1 \u00b7 Series, tablas y carga</h1>\n<h2 id=\"ejercicio-1-series-y-dataframes\">Ejercicio 1 \u00b7 Series y DataFrames</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.5 \u00b7 secciones 1 y 2</em></span>\n<span class=\"paragraph\">Una <strong>Series</strong> es una columna con etiquetas; un <strong>DataFrame</strong> es una tabla.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Crea una Series <code>precios</code> con <code>precios_lista</code> y los nombres como \u00edndice.\n   Mu\u00e9strala, con su <code>dtype</code> y su <code>shape</code>.</li>\n<li>Muestra el precio del monitor <strong>por etiqueta</strong> y el del tercer producto\n   <strong>por posici\u00f3n</strong>.</li>\n<li>Muestra los precios con un 21 % de IVA (sin cambiar <code>precios</code>).</li>\n<li>Crea un DataFrame <code>catalogo</code> con las tres listas (<code>producto</code>,\n   <code>categoria</code>, <code>precio</code>). Muestra su <code>shape</code> y sus <code>dtypes</code>.</li>\n<li>Pasa la columna <code>precio</code> a NumPy y muestra el tipo y la <code>shape</code> del\n   resultado.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: diferencias entre una Series y un array de NumPy, y entre\n<code>precios[\"Monitor\"]</code> y <code>precios.iloc[1]</code>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "548aa587995f1100125df287ec9393fa",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Teclado     45.0\nMonitor    180.0\nWebcam      60.0\nRat\u00f3n       20.0\ndtype: float64\ndtype: float64\nshape: (4,)\nMonitor: 180.0\nTercer producto: 60.0\nTeclado     54.45\nMonitor    217.80\nWebcam      72.60\nRat\u00f3n       24.20\ndtype: float64\n  producto    categoria  precio\n0  Teclado  Perif\u00e9ricos    45.0\n1  Monitor    Pantallas   180.0\n2   Webcam  Perif\u00e9ricos    60.0\n3    Rat\u00f3n  Perif\u00e9ricos    20.0\nshape: (4, 3)\nproducto         str\ncategoria        str\nprecio       float64\ndtype: object\n[ 45. 180.  60.  20.]\ntipo: <class 'numpy.ndarray'>\nshape: (4,)\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "074fe3523385404779f8fac052fb2b87",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-2-cargar-e-inspeccionar-un-csv\">Ejercicio 2 \u00b7 Cargar e inspeccionar un CSV</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.5 \u00b7 secci\u00f3n 3</em></span>\n<span class=\"paragraph\">Antes de usar una tabla hay que <strong>mirarla</strong>. <code>texto_resenas</code> contiene un\nCSV de rese\u00f1as, escrito dentro del propio cuaderno. Se lee con\n<code>pd.read_csv(io.StringIO(texto_resenas))</code>, igual que si fuera un archivo.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Lee las rese\u00f1as en un DataFrame <code>resenas</code>. Muestra su <code>shape</code> y las\n   primeras 3 filas.</li>\n<li>Muestra <code>dtypes</code> e <code>info()</code>.</li>\n<li>Cuenta los <strong>faltantes por columna</strong> y las <strong>filas duplicadas</strong>.</li>\n<li>Muestra <code>describe()</code> de <code>puntuacion</code> y los <code>value_counts()</code> de\n   <code>producto</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 columnas tienen faltantes? \u00bfPor qu\u00e9 <code>puntuacion</code> es\n<code>float64</code> si solo hay n\u00fameros enteros? \u00bfQu\u00e9 har\u00edas con la fila duplicada?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "efca8ea56b5925bc20f0c941f6965451",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "shape: (8, 4)\n  id_resena producto  puntuacion    comentario\n0      R-01  Teclado         5.0    Muy c\u00f3modo\n1      R-02  Monitor         4.0  Buena imagen\n2      R-03   Webcam         NaN           NaN\n\ndtypes:\n id_resena         str\nproducto          str\npuntuacion    float64\ncomentario        str\ndtype: object\n\ninfo:\n<class 'pandas.DataFrame'>\nRangeIndex: 8 entries, 0 to 7\nData columns (total 4 columns):\n #   Column      Non-Null Count  Dtype  \n---  ------      --------------  -----  \n 0   id_resena   8 non-null      str    \n 1   producto    8 non-null      str    \n 2   puntuacion  7 non-null      float64\n 3   comentario  6 non-null      str    \ndtypes: float64(1), str(3)\nmemory usage: 388.0 bytes\n\nFaltantes por columna:\n id_resena     0\nproducto      0\npuntuacion    1\ncomentario    2\ndtype: int64\n\nFilas duplicadas: 1\n\ndescribe de puntuacion:\n count    7.000000\nmean     3.857143\nstd      0.899735\nmin      3.000000\n25%      3.000000\n50%      4.000000\n75%      4.500000\nmax      5.000000\nName: puntuacion, dtype: float64\n\nvalue_counts de producto:\n producto\nRat\u00f3n      3\nTeclado    2\nMonitor    2\nWebcam     1\nName: count, dtype: int64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "emfo",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "70ece854586d54c733b127cc91db7a2d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-3-seleccionar-columnas-y-filas\">Ejercicio 3 \u00b7 Seleccionar columnas y filas</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.5 \u00b7 secciones 4.1 y 4.3</em></span>\n<span class=\"paragraph\">Trabaja con <code>tabla_ej3</code>, una copia de <code>pedidos</code>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Selecciona la columna <code>producto</code> (una Series) y las columnas <code>producto</code>,\n   <code>cantidad</code> y <code>precio_unitario</code> (un DataFrame). Muestra el tipo y la\n   <code>shape</code> de cada una.</li>\n<li>Con <code>loc</code>, selecciona las filas con etiqueta <strong>0 a 2</strong> y las columnas\n   <code>id_pedido</code> y <code>ciudad</code>. Muestra el resultado y su <code>shape</code>.</li>\n<li>Con <code>iloc</code>, selecciona las filas de posici\u00f3n <strong>0 a 2</strong> y las columnas de\n   posici\u00f3n <strong>0 a 1</strong>. Muestra el resultado y su <code>shape</code>.</li>\n<li>Muestra el \u00faltimo pedido con <code>iloc</code>.</li>\n<li>Pon <code>id_pedido</code> como \u00edndice (<code>set_index</code>) y muestra con <code>loc</code> el pedido\n   <code>\"P-007\"</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 los apartados 2 y 3 tienen distinto n\u00famero de\nfilas? \u00bfQu\u00e9 diferencia hay entre <code>pedidos[\"producto\"]</code> y\n<code>pedidos[[\"producto\"]]</code>?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "49a9341914bc2a2ea5e75a9e87c4c381",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Una columna: <class 'pandas.Series'> (16,)\nVarias columnas: <class 'pandas.DataFrame'> (16, 3)\n\nloc (0 a 2):\n   id_pedido   ciudad\n0     P-001   Madrid\n1     P-002  Sevilla\n2     P-003   Madrid\nshape: (3, 2)\n\niloc (0 a 2, cols 0 a 1):\n   id_pedido\n0     P-001\n1     P-002\nshape: (2, 1)\n\n\u00daltimo pedido:\n id_pedido               P-016\nfecha_pedido       2026-05-06\nproducto                Rat\u00f3n\nciudad               Valencia\ncanal                  online\ncantidad                    5\nprecio_unitario          20.0\nedad_cliente             33.0\ndevuelto                    0\nName: 15, dtype: object\n\nPedido P-007:\n fecha_pedido       2026-02-25\nproducto              Monitor\nciudad                 Madrid\ncanal                  online\ncantidad                    2\nprecio_unitario         180.0\nedad_cliente             37.0\ndevuelto                    0\nName: P-007, dtype: object\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "iLit",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "e2211834e0cd27b488285780e85f0811",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-2-filtrar-y-transformar\">Bloque 2 \u00b7 Filtrar y transformar</h1>\n<h2 id=\"ejercicio-4-filtrar-y-ordenar\">Ejercicio 4 \u00b7 Filtrar y ordenar</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.5 \u00b7 secciones 4.2 y 4.4</em></span>\n<span class=\"paragraph\">Un filtro es una <strong>condici\u00f3n booleana</strong> aplicada a la tabla: se queda con las\nfilas donde es <code>True</code>. Usa <code>&amp;</code> (y), <code>|</code> (o) y par\u00e9ntesis en cada condici\u00f3n.</span>\n<span class=\"paragraph\"><strong>Se pide</strong>, con <code>tabla_ej4</code> (una copia de <code>pedidos</code>):</span>\n<ol>\n<li>\u00bfCu\u00e1ntos pedidos son del canal <code>online</code>?</li>\n<li>Muestra el <code>id_pedido</code> y el <code>producto</code> de los pedidos <strong>online de Madrid</strong>\n   con <code>cantidad</code> de <strong>2 o m\u00e1s</strong>.</li>\n<li>\u00bfCu\u00e1ntos pedidos son de <strong>Madrid o Sevilla</strong>? Usa <code>isin</code>.</li>\n<li>Muestra cu\u00e1ntos clientes tienen entre <strong>30 y 40 a\u00f1os</strong> (ambos incluidos),\n   con <code>between</code>.</li>\n<li>Muestra los <strong>tres clientes m\u00e1s j\u00f3venes</strong> (<code>id_pedido</code> y <code>edad_cliente</code>)\n   ordenando con <code>sort_values</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 <code>pedidos[pedidos[\"canal\"] == \"online\"]</code> lleva\n<code>pedidos</code> dos veces? \u00bfD\u00f3nde aparecen los pedidos sin edad en el apartado 4 y\nen el 5?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "7f746790a13759bcbf1f2dbb74e87e31",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Pedidos online: 10\n\nOnline de Madrid con cantidad >= 2:\n   id_pedido producto\n2     P-003    Rat\u00f3n\n6     P-007  Monitor\n\nPedidos de Madrid o Sevilla: 11\n\nClientes entre 30 y 40 a\u00f1os: 5\n\nTres clientes m\u00e1s j\u00f3venes:\n    id_pedido  edad_cliente\n7      P-008          23.0\n13     P-014          26.0\n3      P-004          28.0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "71e5396b060747dd2df025a7ae0f4d5a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-5-columnas-nuevas\">Ejercicio 5 \u00b7 Columnas nuevas</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.5 \u00b7 secci\u00f3n 5</em></span>\n<span class=\"paragraph\">Se crea una columna nueva a partir de otras con una sola operaci\u00f3n, sin\nbucles. Trabaja sobre una <strong>copia</strong>: <code>pedidos_ej5 = pedidos.copy()</code>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Crea <code>total</code> = <code>cantidad</code> \u00d7 <code>precio_unitario</code>. Muestra <code>id_pedido</code> y\n   <code>total</code> de las 3 primeras filas.</li>\n<li>Crea <code>pedido_grande</code> (<code>True</code> si <code>total</code> es <strong>100 o m\u00e1s</strong>) y cuenta cu\u00e1ntos\n   hay.</li>\n<li>Crea <code>tramo</code> con <code>pd.cut</code>: de 0 a 50 <code>\"bajo\"</code>, de 50 a 100 <code>\"medio\"</code>, de\n   100 a 200 <code>\"alto\"</code> y m\u00e1s de 200 <code>\"muy alto\"</code>. Muestra cu\u00e1ntos pedidos hay\n   en cada tramo.</li>\n<li>Muestra los <strong>tres pedidos con mayor <code>total</code></strong> (<code>id_pedido</code>, <code>producto</code> y\n   <code>total</code>) con <code>nlargest</code>.</li>\n<li>Comprueba que <code>pedidos</code> <strong>no</strong> tiene la columna <code>total</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfen qu\u00e9 tramo cae un pedido de exactamente 100 \u20ac? \u00bfPor qu\u00e9\n<code>pedidos</code> no ha cambiado?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "e5f5e7891a91d3330449a2740ba52a74",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Primeras 3 filas:\n   id_pedido  total\n0     P-001   45.0\n1     P-002  180.0\n2     P-003   60.0\n\nN\u00famero de pedidos grandes (>= 100 \u20ac): 7\n\nPedidos por tramo:\n tramo\nbajo        3\nmedio       7\nalto        5\nmuy alto    1\nName: count, dtype: int64\n\nTres mayores pedidos:\n    id_pedido producto  total\n6      P-007  Monitor  360.0\n1      P-002  Monitor  180.0\n10     P-011  Monitor  170.0\n\n\u00bf'total' est\u00e1 en pedidos original?: False\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "9e7190f5c88a5e61b4d420a65e04e8f3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-6-texto-y-fechas\">Ejercicio 6 \u00b7 Texto y fechas</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.5 \u00b7 secci\u00f3n 6</em></span>\n<span class=\"paragraph\">Los datos reales vienen con may\u00fasculas y espacios inconsistentes, y las\nfechas llegan como texto. Si no se corrigen, <code>\"madrid\"</code> y <code>\"Madrid \"</code> son\n<strong>dos ciudades distintas</strong>. Trabaja con <code>registros_ej6</code>, una copia de\n<code>registros</code>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Crea <code>ciudad_limpia</code> quitando espacios (<code>strip</code>) y poniendo la inicial en\n   may\u00fascula (<code>title</code>). Muestra cu\u00e1ntas ciudades distintas hay (<code>nunique</code>)\n   <strong>antes</strong> y <strong>despu\u00e9s</strong>.</li>\n<li>Cuenta cu\u00e1ntos productos son <strong>teclados</strong> con <code>str.contains</code>\n   (sin distinguir may\u00fasculas).</li>\n<li>Convierte <code>fecha_pedido</code> a fecha con <code>pd.to_datetime</code> y\n   <code>format=\"%Y-%m-%d\"</code>. Muestra el <code>dtype</code>.</li>\n<li>Crea <code>mes</code> y <code>dia_semana</code> (0 = lunes) con <code>.dt</code>. Muestra la tabla.</li>\n<li>Muestra cu\u00e1ntos <strong>d\u00edas</strong> pasan entre el primer y el \u00faltimo pedido.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 conviene convertir las fechas en vez de dejarlas\ncomo texto? \u00bfQu\u00e9 pasar\u00eda en un <code>groupby(\"ciudad\")</code> sin limpiar?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "398a6aa865db3b9a9504fa2b1d3d36bb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Ciudades distintas antes: 5\nCiudades distintas despu\u00e9s: 3\n\nN\u00famero de teclados: 2\n\ndtype de fecha_pedido: datetime64[us]\n\nTabla actualizada:\n      ciudad             producto fecha_pedido ciudad_limpia  mes  dia_semana\n0    madrid          Teclado USB   2026-01-15        Madrid    1           3\n1  SEVILLA            Monitor 24   2026-02-03       Sevilla    2           1\n2  Valencia  teclado inal\u00e1mbrico   2026-02-20      Valencia    2           4\n3   madrid             Webcam HD   2026-03-08        Madrid    3           6\n4   sevilla            Rat\u00f3n USB   2026-03-30       Sevilla    3           0\n\nD\u00edas entre el primer y el \u00faltimo pedido: 74\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "a0a522468d195898dd8b0e2a56e7d12c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-3-faltantes-y-resumenes\">Bloque 3 \u00b7 Faltantes y res\u00famenes</h1>\n<h2 id=\"ejercicio-7-valores-faltantes\">Ejercicio 7 \u00b7 Valores faltantes</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.5 \u00b7 secci\u00f3n 7</em></span>\n<span class=\"paragraph\">Antes de modelar hay que decidir qu\u00e9 hacer con los <code>NaN</code>: <strong>dejarlos,\nimputarlos o eliminar</strong> la fila. Trabaja con <code>pedidos_ej7</code>, una copia de\n<code>pedidos</code>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Cuenta los faltantes de cada columna y el <strong>porcentaje</strong> de pedidos sin\n   edad.</li>\n<li>Calcula la media de <code>edad_cliente</code> con Pandas y tambi\u00e9n con\n   <code>.to_numpy().mean()</code>. Muestra las dos.</li>\n<li>Crea <code>edad_imputada</code> rellenando los faltantes con la <strong>media</strong>. Compara\n   media y desviaci\u00f3n de <code>edad_cliente</code> y de <code>edad_imputada</code>.</li>\n<li>Elimina las filas sin edad con <code>dropna(subset=...)</code>. Muestra cu\u00e1ntas filas\n   quedan y la media de edad.</li>\n<li>Decide qu\u00e9 har\u00edas y escribe por qu\u00e9.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: justifica tu decisi\u00f3n (\u00bfpor qu\u00e9 crees que falta la edad?\n\u00bfqu\u00e9 pierdes con cada opci\u00f3n?). Explica tambi\u00e9n por qu\u00e9 las dos medias del\napartado 2 son distintas.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "a6993318c7978fd9ed2f4e6876ba8f6c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Faltantes por columna:\n id_pedido          0\nfecha_pedido       0\nproducto           0\nciudad             0\ncanal              0\ncantidad           0\nprecio_unitario    0\nedad_cliente       3\ndevuelto           0\ndtype: int64\n\nPorcentaje de pedidos sin edad: 18.75%\n\nMedia Pandas: 35.85\nMedia NumPy:  nan\n\nComparaci\u00f3n (media / desv. est\u00e1ndar):\nOriginal: 35.85 / 8.83\nImputada: 35.85 / 7.90\n\nFilas tras dropna: 13 | Media edad: 35.85\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "80c883f9cb6212eb8532218020f31655",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-8-resumir-con-groupby\">Ejercicio 8 \u00b7 Resumir con <code>groupby</code></h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.5 \u00b7 secciones 8 y 10.1</em></span>\n<span class=\"paragraph\"><code>groupby</code> reparte las filas en <strong>grupos</strong> (por producto, por canal\u2026) y resume\ncada grupo con una funci\u00f3n (<code>sum</code>, <code>mean</code>, <code>count</code>\u2026). La tabla <code>ventas</code>\nya incluye la columna <code>total</code>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Calcula los <strong>ingresos</strong> (suma de <code>total</code>) de cada <strong>producto</strong>, de mayor\n   a menor.</li>\n<li>Para cada <strong>canal</strong>, calcula en una sola tabla el n\u00famero de pedidos\n   (<code>n_pedidos</code>) y el total medio (<code>total_medio</code>), con <code>agg</code> y nombres.</li>\n<li>Calcula los ingresos por <strong>ciudad y canal</strong> con <code>groupby</code> de dos claves.</li>\n<li>Obt\u00e9n lo mismo con <code>pivot_table</code>: ciudades en filas, canales en columnas.</li>\n<li><em>Ampliaci\u00f3n (opcional).</em> Con <code>transform</code>, crea <code>peso_ciudad</code> (el total de\n   cada pedido dividido por el total de su ciudad) y comprueba que en cada\n   ciudad suma 1.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 producto aporta m\u00e1s ingresos? \u00bfQu\u00e9 ciudad vende m\u00e1s\nen tienda? \u00bfPor qu\u00e9 hay que ser prudente con estas conclusiones?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "eae7f630ae49730360f8ae0bd19d43e4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Ingresos por producto:\n producto\nMonitor        710.0\nAuriculares    300.0\nTeclado        270.0\nRat\u00f3n          200.0\nWebcam         180.0\nHub USB         90.0\nName: total, dtype: float64\n\nResumen por canal:\n         n_pedidos  total_medio\ncanal                         \nonline         10        109.0\ntienda          6        110.0\n\nIngresos por ciudad y canal:\n ciudad    canal \nMadrid    online    525.0\n          tienda    210.0\nSevilla   online    270.0\n          tienda    220.0\nValencia  online    295.0\n          tienda    230.0\nName: total, dtype: float64\n\nPivot table:\n canal     online  tienda\nciudad                  \nMadrid     525.0   210.0\nSevilla    270.0   220.0\nValencia   295.0   230.0\n\nSuma de pesos por ciudad:\n ciudad\nMadrid      1.0\nSevilla     1.0\nValencia    1.0\nName: peso_ciudad, dtype: float64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "7bc674168c5bc682f9e3181044ea2ae4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-4-combinar-y-preparar\">Bloque 4 \u00b7 Combinar y preparar</h1>\n<h2 id=\"ejercicio-9-unir-tablas-con-merge\">Ejercicio 9 \u00b7 Unir tablas con <code>merge</code></h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.5 \u00b7 secci\u00f3n 9</em></span>\n<span class=\"paragraph\"><code>productos</code> guarda el <strong>coste</strong> de cada producto. Hay que unirlo a <code>pedidos</code>\npor la clave <code>producto</code> para calcular m\u00e1rgenes. F\u00edjate en que <strong><code>Hub USB</code>\nno est\u00e1</strong> en <code>productos</code>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Comprueba que <code>producto</code> es <strong>\u00fanica</strong> en <code>productos</code> (<code>is_unique</code>). Une\n   con <code>how=\"left\"</code> y <code>validate=\"many_to_one\"</code> en <code>pedidos_con_coste</code>.\n   Muestra su <code>shape</code> y comprueba que <strong>no</strong> hay m\u00e1s filas que <code>pedidos</code>.</li>\n<li>Cuenta cu\u00e1ntos pedidos se quedan <strong>sin coste</strong> y de qu\u00e9 producto son.</li>\n<li>Repite la uni\u00f3n con <code>how=\"inner\"</code>. Muestra el n\u00ba de filas y explica qu\u00e9\n   ha pasado con los pedidos del Hub USB.</li>\n<li>Crea <code>margen</code> = (<code>precio_unitario</code> \u2212 <code>coste_unitario</code>) \u00d7 <code>cantidad</code> en\n   <code>pedidos_con_coste</code>. Muestra el margen total.</li>\n<li>Une <code>pedidos</code> con <code>productos_repetido</code> (hay un producto duplicado) <strong>sin</strong>\n   <code>validate</code> y muestra el n\u00ba de filas. Repite <strong>con</strong>\n   <code>validate=\"many_to_one\"</code> dentro de un <code>try/except pd.errors.MergeError</code>.</li>\n<li><em>Ampliaci\u00f3n (opcional).</em> Divide <code>pedidos</code> en <code>pedidos.iloc[:8]</code> y\n   <code>pedidos.iloc[8:]</code> y ap\u00edlalos con <code>pd.concat(..., ignore_index=True)</code>.\n   Comprueba que la <code>shape</code> coincide con la de <code>pedidos</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 diferencia hay entre <code>left</code> e <code>inner</code>? \u00bfPor qu\u00e9\npuede ser peligroso unir con una clave repetida?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "c703c79bc0d76b898b8dabee9e4ca89f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "\u00bf'producto' es \u00fanica en productos?: True\nshape pedidos_con_coste: (16, 11)\n\u00bfMismas filas que pedidos?: True\n\nPedidos sin coste: 2 | Productos: <StringArray>\n['Hub USB']\nLength: 1, dtype: str\n\nFilas con inner: 14\n\nMargen total (\u20ac): 560.0\n\nFilas con clave repetida (sin validate): 19\nError capturado con validate: Merge keys are not unique in right dataset; not a many-to-one merge\n\nDuplicates in right:\n producto\n Teclado ...\n\n\u00bfshape de concat coincide con pedidos?: True\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "43afd59e652078e147789bc253720834",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-10-del-dataframe-a-x-e-y\">Ejercicio 10 \u00b7 Del DataFrame a <code>X</code> e <code>y</code></h2>\n<span class=\"paragraph\"><em>Nivel: integrador \u00b7 Cap\u00edtulo 1.5 \u00b7 secci\u00f3n 11</em></span>\n<span class=\"paragraph\">scikit-learn (Unidad 3) pide una matriz <code>X</code> de <strong>caracter\u00edsticas</strong> y un\nvector <code>y</code> con el <strong>objetivo</strong>. Vas a preparar los datos para predecir si un\npedido se <strong>devuelve</strong> (<code>devuelto</code>) a partir de la edad del cliente, la\ncantidad y el precio.</span>\n<span class=\"paragraph\"><strong>Se pide</strong>, con <code>tabla_ej10</code> (una copia de <code>pedidos</code>):</span>\n<ol>\n<li>Qu\u00e9date solo con los pedidos que tienen <code>edad_cliente</code> (<strong>filtra\n   primero</strong>). Muestra cu\u00e1ntos quedan.</li>\n<li>Crea <code>X</code> con <code>edad_cliente</code>, <code>cantidad</code> y <code>precio_unitario</code>, e <code>y</code> con\n   <code>devuelto</code>. Muestra sus <code>shape</code> y <code>dtypes</code>.</li>\n<li>Comprueba con <code>assert</code> que <code>X</code> e <code>y</code> tienen las mismas filas, que <code>X</code> no\n   tiene faltantes y que comparten \u00edndice (<code>X.index.equals(y.index)</code>).</li>\n<li>Muestra qu\u00e9 fracci\u00f3n de pedidos se devuelve (<code>y.mean()</code>) y qu\u00e9\n   <strong>porcentaje acertar\u00eda</strong> un \u00abmodelo\u00bb que dijera siempre \u00abno se devuelve\u00bb.</li>\n<li>Convierte <code>X</code> e <code>y</code> a arrays de NumPy con <code>.to_numpy()</code> y muestra su\n   <code>shape</code> y <code>dtype</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 <strong>no</strong> ser\u00eda buena idea usar <code>total</code> como\nobjetivo? \u00bfPor qu\u00e9 se filtra <strong>antes</strong> de separar <code>X</code> e <code>y</code>? \u00bfQu\u00e9 te dice el\napartado 4 sobre c\u00f3mo evaluar un modelo?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "0ccfbfff41c7fc48c5dc903ed3721118",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Pedidos con edad: 13\n\nX shape: (13, 3) \nX dtypes:\n edad_cliente       float64\ncantidad             int64\nprecio_unitario    float64\ndtype: object\n\ny shape: (13,) | y dtype: int64\n\nTodas las comprobaciones assert pasaron correctamente.\n\nFracci\u00f3n devuelta: 23.08%\nPorcentaje de acierto diciendo siempre 'no se devuelve': 76.92%\n\nX_np -> shape: (13, 3), dtype: float64\ny_np -> shape: (13,), dtype: int64\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlCL",
+      "code_hash": "5c07595e392a7bdf6fffe7e6b453535f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"antes-de-entregar\">Antes de entregar</h2>\n<ul class=\"task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He rellenado <code>alumno</code> al principio.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> No queda ninguna celda con error.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He escrito la respuesta en todas las celdas \u00abTu respuesta\u00bb.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> No he modificado <code>pedidos</code> (he trabajado con <code>.copy()</code>).</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He comprobado la <code>shape</code> de los resultados importantes.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> Mi c\u00f3digo tiene comentarios donde la l\u00f3gica no es evidente.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

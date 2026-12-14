@@ -1,0 +1,413 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "1703fef99afc65a34d924c46876ef9d6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"boletin-3-archivos-errores-modulos-y-objetos\">Bolet\u00edn 3 \u00b7 Archivos, errores, m\u00f3dulos y objetos</h1>\n<span class=\"paragraph\"><strong>Programaci\u00f3n de IA \u00b7 Unidad 1 \u00b7 Cap\u00edtulos 1.10 a 1.13</strong>\n(archivos, excepciones y logging, m\u00f3dulos y paquetes, programaci\u00f3n orientada\na objetos)</span>\n<span class=\"paragraph\">Este bolet\u00edn tiene <strong>10 ejercicios</strong>. Los tres primeros trabajan con archivos;\ndel cuarto al sexto, errores y registro de eventos; el s\u00e9ptimo, m\u00f3dulos y\npaquetes; y del octavo al d\u00e9cimo, clases y objetos. El \u00faltimo ejercicio\ncombina archivos, errores y objetos.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "31b2cbfe720a1e01ee8d08a4313b8891",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "a849ddbefc658bcafe33fe16e932a970",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"como-trabajar-con-este-boletin\">C\u00f3mo trabajar con este bolet\u00edn</h2>\n<span class=\"paragraph\"><strong>Estructura de cada ejercicio.</strong></span>\n<ol>\n<li>Una celda con el <strong>enunciado</strong>.</li>\n<li>Una celda de <strong>c\u00f3digo</strong> con los datos ya escritos y huecos para tu soluci\u00f3n.\n   Escribe tu c\u00f3digo debajo de cada apartado.</li>\n<li>En algunos ejercicios, una celda <strong>\u00abTu respuesta\u00bb</strong>: es texto en Markdown.\n   Haz <strong>doble clic</strong> sobre ella para editarla y escribe tu explicaci\u00f3n.</li>\n</ol>\n<span class=\"paragraph\"><strong>Reglas de marimo que debes conocer.</strong></span>\n<ul>\n<li>En marimo <strong>un nombre solo puede crearse en una celda</strong>: eso incluye\n  variables, variables de un <code>for</code>, funciones y clases. Si dos celdas crean el\n  mismo nombre, marimo marca un error. La soluci\u00f3n es usar nombres distintos en\n  cada ejercicio o empezar el nombre por <code>_</code> (<code>_total</code>), que lo deja como\n  privado de esa celda.</li>\n<li><strong>No modifiques</strong> las variables de datos que aparecen al principio de cada\n  celda, salvo que el enunciado lo pida.</li>\n<li>Muestra los resultados con <code>print()</code>. Aparecen en la salida de la celda.</li>\n<li>No uses <code>input()</code>: los datos que \"escribir\u00eda una persona\" ya est\u00e1n en\n  variables.</li>\n<li>La <strong>primera celda</strong> (<code>import marimo as mo</code>) es necesaria para que\n  funcionen las celdas de texto: no la borres ni la modifiques. En VS Code\n  se ve aunque est\u00e9 marcada como oculta.</li>\n<li>Antes de entregar, comprueba que <strong>no queda ninguna celda con error</strong>.</li>\n</ul>\n<span class=\"paragraph\"><strong>Particularidades de este bolet\u00edn.</strong></span>\n<ul>\n<li>Los ejercicios que escriben archivos trabajan en una <strong>carpeta temporal</strong>\n  (<code>carpeta</code>, que crea la celda de importaciones). Se borra sola al cerrar el\n  cuaderno: no ensucia tu disco ni la carpeta del curso.</li>\n<li>Todas las <strong>importaciones</strong> est\u00e1n en la celda siguiente. En marimo un\n  <code>import</code> tambi\u00e9n es una definici\u00f3n y no puede repetirse en otra celda: si\n  necesitas otro m\u00f3dulo, a\u00f1\u00e1delo a esa celda.</li>\n<li>Las celdas deben poder ejecutarse <strong>varias veces</strong> con el mismo resultado:\n  empieza siempre escribiendo con <code>\"w\"</code> y no dependas de lo que haya dejado\n  una ejecuci\u00f3n anterior.</li>\n<li>Los nombres que crea un <code>with open(...) as archivo</code> tambi\u00e9n son \u00fanicos: usa\n  un nombre distinto en cada ejercicio (<code>archivo_ventas</code>, <code>archivo_json</code>\u2026).</li>\n</ul>\n<span class=\"paragraph\"><strong>Qu\u00e9 se valora.</strong> Cada ejercicio punt\u00faa sobre 1 punto. Se valora que el\nresultado sea correcto, que el c\u00f3digo est\u00e9 <strong>comentado y sea legible</strong> (nombres\ndescriptivos) y que <strong>justifiques</strong> las decisiones cuando el enunciado lo pide.\nUn resultado correcto sin explicaci\u00f3n no obtiene la puntuaci\u00f3n completa.</span>\n<span class=\"paragraph\"><strong>Entrega.</strong> Guarda el archivo y entr\u00e9galo en la tarea correspondiente de Moodle.</span>\n<span class=\"paragraph\"><strong>Ampliaciones.</strong> Los apartados marcados como <em>Ampliaci\u00f3n (opcional)</em> no son\nnecesarios para entregar el bolet\u00edn.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "0aa02fe63dcf6edcf5f3983bdaf31f14",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"importaciones-y-carpeta-de-trabajo\">Importaciones y carpeta de trabajo</h2>\n<span class=\"paragraph\">No modifiques esta celda salvo para <strong>a\u00f1adir</strong> importaciones.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "280ac46bee95acf91a9138996d2b788b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Carpeta de trabajo lista\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Xref",
+      "code_hash": "39e1d3b7fc8679b0173f910ea905e4d6",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-1-archivos\">Bloque 1 \u00b7 Archivos</h1>\n<h2 id=\"ejercicio-1-el-registro-de-ventas\">Ejercicio 1 \u00b7 El registro de ventas</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.10</em></span>\n<span class=\"paragraph\">TechShop guarda cada venta en una l\u00ednea de un archivo de texto con el formato\n<code>C\u00d3DIGO;IMPORTE</code>.</span>\n<span class=\"paragraph\"><strong>Se pide</strong>, con <code>with open(...)</code> y codificaci\u00f3n <code>utf-8</code> siempre:</span>\n<ol>\n<li>Escribe en <code>carpeta / \"ventas.txt\"</code> las cuatro l\u00edneas de\n   <code>lineas_iniciales</code>, <strong>una por l\u00ednea</strong> (modo <code>\"w\"</code>).</li>\n<li><strong>A\u00f1ade</strong> al final las dos l\u00edneas de <code>lineas_nuevas</code> (modo <code>\"a\"</code>).</li>\n<li>Recorre el archivo <strong>l\u00ednea a l\u00ednea</strong> (sin <code>read()</code> completo) y, en <strong>una sola\n   pasada</strong>, calcula: n\u00famero de ventas, total y la venta m\u00e1s alta con su c\u00f3digo.</li>\n<li>Demuestra con un segundo archivo, <code>prueba_modo.txt</code>, la diferencia entre\n   <code>\"w\"</code> y <code>\"a\"</code>: escribe tres l\u00edneas con <code>\"w\"</code>, vuelve a abrir con <code>\"w\"</code> y\n   escribe una, y por \u00faltimo abre con <code>\"a\"</code> y a\u00f1ade otra. Muestra el contenido\n   tras cada paso.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 ocurre con el contenido de un archivo existente si lo\nabres con <code>\"w\"</code>? \u00bfQu\u00e9 aporta <code>with</code> frente a abrir y cerrar a mano? \u00bfPor qu\u00e9 se\nindica <code>encoding=\"utf-8\"</code>?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "7b63219cfbb68c1a043fda90ce988c5f",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "5dcf4da57efe63c2e09f77a4577a0a50",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-2-json-lo-que-se-guarda-no-es-exactamente-lo-que-habia\">Ejercicio 2 \u00b7 JSON: lo que se guarda no es exactamente lo que hab\u00eda</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.10</em></span>\n<span class=\"paragraph\">El cat\u00e1logo se guarda en JSON. El diccionario <code>catalogo_memoria</code> contiene tipos\nde Python con y sin equivalente en JSON.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Guarda <code>catalogo_memoria</code> en <code>carpeta / \"catalogo.json\"</code> con\n   <code>ensure_ascii=False</code> e <code>indent=2</code>, y muestra el texto del archivo.</li>\n<li>Recup\u00e9ralo con <code>json.load</code> en <code>catalogo_disco</code>.</li>\n<li>Compara con <code>==</code> los dos diccionarios y muestra el resultado.</li>\n<li>Muestra el tipo de <code>etiquetas</code> del producto <code>\"TS-0042\"</code> <strong>antes</strong> y\n   <strong>despu\u00e9s</strong> de guardar, y el valor de <code>descuento</code> en ambos casos.</li>\n<li>Corrige la comparaci\u00f3n: convierte las etiquetas recuperadas de nuevo a\n   <strong>tupla</strong> y comprueba que ahora los dos diccionarios son iguales.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 tipos cambian al pasar por JSON y por qu\u00e9? \u00bfQu\u00e9\nconsecuencia tiene para un programa que guarda y vuelve a cargar sus datos?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "73e774785fdb7622fffc10a18393d704",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "d3243cc973ed3e8f4e9659c60ce00580",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-3-datos-que-sobreviven-al-cierre\">Ejercicio 3 \u00b7 Datos que sobreviven al cierre</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.10</em></span>\n<span class=\"paragraph\">Un programa debe <strong>recordar</strong> sus pedidos entre ejecuciones: guardarlos al\nterminar y cargarlos al empezar, <strong>incluso la primera vez</strong>, cuando el archivo\ntodav\u00eda no existe.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Escribe <code>cargar_pedidos(ruta)</code>: devuelve la lista guardada en el JSON, o una\n   <strong>lista vac\u00eda</strong> si el archivo no existe (usa <code>ruta.exists()</code>).</li>\n<li>Escribe <code>guardar_pedidos(ruta, pedidos)</code>: crea la carpeta de la ruta si no\n   existe (<code>ruta.parent.mkdir(parents=True, exist_ok=True)</code>) y guarda la lista\n   en JSON.</li>\n<li>Simula <strong>dos ejecuciones</strong> del programa con <code>ruta_pedidos</code>\n   (<code>carpeta / \"datos\" / \"pedidos.json\"</code>):<ul>\n<li>ejecuci\u00f3n 1: carga, a\u00f1ade <code>pedido_1</code> y guarda;</li>\n<li>ejecuci\u00f3n 2: carga, a\u00f1ade <code>pedido_2</code> y guarda.\n   Muestra cu\u00e1ntos pedidos tiene cada carga.</li>\n</ul>\n</li>\n<li>Comprueba con <code>assert</code> que lo que hay en disco es <strong>igual</strong> a lo que hay en\n   memoria al final.</li>\n<li>Con <code>pathlib</code>: lista los archivos <code>*.json</code> de la carpeta <code>datos</code> con\n   <code>glob</code>, <strong>renombra</strong> <code>pedidos.json</code> a <code>pedidos.bak</code> con <code>rename</code> y comprueba\n   con <code>exists()</code> que el original ya no est\u00e1. Despu\u00e9s, b\u00f3rralo con <code>unlink</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 hay que comprobar la primera ejecuci\u00f3n? \u00bfQu\u00e9\nocurrir\u00eda con <code>json.load</code> sobre un archivo que no existe?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "510245f8763445531cc160be958a2371",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "iLit",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "77a72c610cd7e1a89daf801fe7502833",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-2-excepciones-y-logging\">Bloque 2 \u00b7 Excepciones y logging</h1>\n<h2 id=\"ejercicio-4-un-lote-de-devoluciones-con-datos-defectuosos\">Ejercicio 4 \u00b7 Un lote de devoluciones con datos defectuosos</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.11</em></span>\n<span class=\"paragraph\">Las devoluciones llegan en l\u00edneas con el formato\n<code>C\u00d3DIGO_DEVOLUCI\u00d3N|PEDIDO|UNIDADES|MOTIVO</code>. Algunas est\u00e1n mal formadas y el\nprograma <strong>no debe caerse</strong>: las correctas se aceptan y las defectuosas se\nrechazan con un motivo claro.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Escribe <code>parsear_devolucion(linea)</code>, que devuelva un diccionario con\n   <code>codigo</code>, <code>pedido</code>, <code>unidades</code> (<code>int</code>) y <code>motivo</code>, o lance <code>ValueError</code>\n   con un <strong>mensaje claro</strong> si: no tiene exactamente 4 campos, las unidades no\n   son un n\u00famero entero, las unidades son menores que 1 o el motivo no est\u00e1 en\n   <code>motivos_validos</code>.\n   Cuando falle la conversi\u00f3n a <code>int</code>, relanza con <code>raise ... from error</code>.</li>\n<li>Recorre <code>lote_devoluciones</code> con <code>try</code>/<code>except ValueError</code>: guarda las\n   aceptadas en <code>aceptadas</code> y las rechazadas en <code>rechazadas</code> (lista de\n   parejas <code>(c\u00f3digo, motivo del rechazo)</code>).</li>\n<li>Muestra el n\u00famero de aceptadas, el de rechazadas y cada rechazo en una l\u00ednea.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 capturas <code>ValueError</code> y no <code>except Exception</code>? \u00bfQu\u00e9\npasar\u00eda con una \u00abl\u00ednea\u00bb que fuese <code>None</code>, y por qu\u00e9 es correcto que no se\ncapture?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "529cc5deabf12c75993da2b11b0e7329",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "82b0bcd77d8f325f6758eeaee627aa11",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-5-configuracion-else-finally-y-excepciones-propias\">Ejercicio 5 \u00b7 Configuraci\u00f3n: <code>else</code>, <code>finally</code> y excepciones propias</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.11</em></span>\n<span class=\"paragraph\">El programa lee su configuraci\u00f3n (<code>iva</code> y <code>moneda</code>) de un archivo JSON. Tiene\nque distinguir <strong>tres situaciones</strong>:</span>\n<ul>\n<li>el archivo <strong>no existe</strong>: es normal; se usan los valores por defecto\n  <code>{\"iva\": 0.21, \"moneda\": \"EUR\"}</code>;</li>\n<li>el archivo <strong>no es un JSON v\u00e1lido</strong> o <strong>no tiene la clave <code>iva</code></strong>: es un\n  error de configuraci\u00f3n;</li>\n<li>el archivo es correcto: se devuelve su contenido.</li>\n</ul>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Define la excepci\u00f3n <code>ConfiguracionInvalidaError</code> (hereda de <code>Exception</code>).</li>\n<li>Escribe <code>leer_configuracion(ruta)</code> que distinga las tres situaciones. Para\n   el JSON corrupto, relanza <code>ConfiguracionInvalidaError</code> <strong>con <code>from</code></strong> para no\n   perder la causa. Usa <code>finally</code> para mostrar <code>Lectura terminada</code> siempre.</li>\n<li>La celda ya contiene el c\u00f3digo que crea cuatro archivos de prueba y los\n   lee: ejec\u00fatalo y comprueba que cada caso da el resultado esperado.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 el archivo inexistente <strong>no</strong> es un error y el\nJSON corrupto s\u00ed? \u00bfCu\u00e1ndo se ejecuta <code>finally</code> y por qu\u00e9 no basta con poner ese\n<code>print</code> despu\u00e9s del <code>try</code>?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "267f33a95af85a5c8b3288ca12c44af5",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "fb06c7d4808f521182b686a8fa586a09",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-6-registrar-eventos-en-lugar-de-usar-print\">Ejercicio 6 \u00b7 Registrar eventos en lugar de usar <code>print</code></h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.11</em></span>\n<span class=\"paragraph\">La pasarela procesa pagos y queremos un <strong>registro</strong> de lo que ocurre, en un\narchivo, con niveles.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Configura <code>logger_pagos</code> (ya creado y limpio en la celda): a\u00f1ade un\n   <code>FileHandler</code> que escriba en <code>ruta_log</code> con <code>utf-8</code>, con formato\n   <code>%(levelname)s | %(message)s</code>, y fija el nivel m\u00ednimo en <code>INFO</code>.</li>\n<li>Escribe <code>procesar_pagos(pagos)</code> que, para cada pago <code>(pedido, importe_texto)</code>:<ul>\n<li>convierta el importe a <code>float</code>; si no es un n\u00famero, registre un <code>ERROR</code>\n <strong>con el traceback</strong> (<code>logger.exception</code>) y pase al siguiente;</li>\n<li>si el importe es <code>&lt;= 0</code>, registre un <code>WARNING</code> (\u00abimporte no positivo\u00bb);</li>\n<li>si supera los 5000 \u20ac, registre un <code>WARNING</code> (\u00abimporte sospechoso\u00bb);</li>\n<li>en otro caso, registre un <code>INFO</code> con el pedido y el importe.\n   Usa el formato <code>%s</code>/<code>%.2f</code> con argumentos, no f-strings.</li>\n</ul>\n</li>\n<li>Procesa <code>pagos_del_dia</code> y despu\u00e9s lee <code>ruta_log</code>: muestra cu\u00e1ntas l\u00edneas hay\n   de cada nivel (<code>INFO</code>, <code>WARNING</code>, <code>ERROR</code>).</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 es preferible <code>logging</code> a <code>print</code> para esto? \u00bfQu\u00e9\naporta <code>logger.exception</code> frente a <code>logger.error</code>? \u00bfQu\u00e9 nivel usar\u00edas para\n\u00abse ha usado la configuraci\u00f3n por defecto\u00bb y por qu\u00e9?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "c07c241d5088028980b49298b4c8b7dc",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "329f781fe2b9700d8b7339eb36876422",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-3-modulos-y-paquetes\">Bloque 3 \u00b7 M\u00f3dulos y paquetes</h1>\n<h2 id=\"ejercicio-7-un-modulo-un-paquete-y-__name__\">Ejercicio 7 \u00b7 Un m\u00f3dulo, un paquete y <code>__name__</code></h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.12</em></span>\n<span class=\"paragraph\">Un m\u00f3dulo solo tiene sentido <strong>entre archivos</strong>, y en un cuaderno no hay varios.\nPor eso se usa un peque\u00f1o <strong>laboratorio</strong>: la celda de abajo ya define\n<code>crear_archivos({...})</code>, que guarda archivos en una carpeta, y\n<code>ejecutar_python(...)</code>, que ejecuta un programa Python aparte (como\n<code>uv run python archivo.py</code>) y devuelve lo que muestra. Imagina que est\u00e1s\nescribiendo archivos en una carpeta y lanz\u00e1ndolos desde la terminal.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Crea <code>texto.py</code> con una funci\u00f3n <code>contar_palabras(texto)</code> que <strong>devuelva</strong> un\n   diccionario palabra \u2192 veces, y un bloque <code>if __name__ == \"__main__\":</code> que\n   imprima el resultado para <code>\"la casa es casa\"</code>. Crea <code>uso.py</code>, que importe la\n   funci\u00f3n y la use con <code>\"a b a\"</code>.</li>\n<li>Ejecuta <code>texto.py</code> y <code>uso.py</code> y muestra lo que imprime cada uno.</li>\n<li>Crea un <strong>paquete</strong> <code>conversiones</code> con <code>temperatura.py</code>\n   (<code>celsius_a_fahrenheit</code>), <code>longitud.py</code> (<code>km_a_millas</code>, con el factor\n   <code>0.621371</code>) y un <code>__init__.py</code> que exponga las dos funciones con\n   <strong>importaciones relativas</strong>. Crea <code>principal.py</code>, que importe del paquete y\n   muestre <code>celsius_a_fahrenheit(100)</code> y <code>round(km_a_millas(10), 2)</code>. Ejec\u00fatalo.</li>\n<li>Crea <code>conversiones/informe.py</code> con una importaci\u00f3n relativa\n   (<code>from .temperatura import celsius_a_fahrenheit</code>) y un <code>print</code>. Ejec\u00fatalo\n   <strong>directamente</strong> (<code>conversiones/informe.py</code>) y de la forma correcta\n   (<code>-m conversiones.informe</code>). Muestra solo la <strong>\u00faltima l\u00ednea</strong> del error en el\n   primer caso.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 <code>uso.py</code> no imprime la demostraci\u00f3n de\n<code>texto.py</code>? \u00bfQu\u00e9 valor tiene <code>__name__</code> en cada caso? \u00bfPor qu\u00e9 falla la\nimportaci\u00f3n relativa al ejecutar el archivo \u00aba pelo\u00bb?</span>\n<span class=\"paragraph\"><em>Pista:</em> para escribir el c\u00f3digo de un archivo dentro de una cadena de varias\nl\u00edneas, usa triple comilla simple (<code>'''...'''</code>). No hace falta que quites la\nsangr\u00eda de la celda: <code>crear_archivos</code> la elimina antes de guardar el archivo.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "25b6c270014aaa116464f74bf80d54f7",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "c471d74165d8ce11a808f9575398d056",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-4-programacion-orientada-a-objetos\">Bloque 4 \u00b7 Programaci\u00f3n orientada a objetos</h1>\n<h2 id=\"ejercicio-8-la-tarjeta-de-fidelidad\">Ejercicio 8 \u00b7 La tarjeta de fidelidad</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.13</em></span>\n<span class=\"paragraph\">TechShop da <strong>1 punto por cada euro</strong> gastado. Los puntos nunca pueden ser\nnegativos ni canjearse si no hay suficientes. Modela una tarjeta con una\n<strong>clase</strong>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong> escribe la clase <code>TarjetaFidelidad</code> con:</span>\n<ul>\n<li>un atributo de <strong>clase</strong> <code>PUNTOS_POR_EURO = 1</code>;</li>\n<li><code>__init__(self, titular, puntos=0)</code>: guarda el titular y los puntos;</li>\n<li><code>puntos</code> como <strong>propiedad</strong>, con un <em>setter</em> que lance <code>ValueError</code> si el\n  valor es negativo o no es un entero. La validaci\u00f3n debe aplicarse tambi\u00e9n\n  <strong>al crear</strong> la tarjeta;</li>\n<li><code>acumular(self, importe)</code>: suma los puntos del importe (la parte entera de\n  <code>importe * PUNTOS_POR_EURO</code>) y lanza <code>ValueError</code> si el importe no es\n  positivo;</li>\n<li><code>canjear(self, cantidad)</code>: resta puntos y devuelve los que quedan; lanza\n  <code>ValueError</code> con un mensaje claro si no hay suficientes;</li>\n<li><code>resumen(self)</code>: devuelve <code>\"&lt;titular&gt;: &lt;puntos&gt; puntos\"</code>.</li>\n</ul>\n<span class=\"paragraph\"><strong>Comprueba</strong> tu clase con una tarjeta de <code>\"Ana\"</code>: acumula 45,50 \u20ac, canjea 20 y\nmuestra el resumen; despu\u00e9s intenta canjear 100, crear una tarjeta con\n<code>puntos=-5</code> y asignar <code>tarjeta.puntos = -1</code>, mostrando el mensaje de cada error\n(cada intento en su <code>try</code>/<code>except</code>).</span>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 <code>puntos</code> es una propiedad y no un atributo\nnormal? \u00bfQu\u00e9 es <code>self</code>? \u00bfQu\u00e9 diferencia hay entre <code>PUNTOS_POR_EURO</code> y\n<code>titular</code>?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "0d36129f2a1a1121bd88b3fce1b25dc9",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "08c85e22a2535b27a2e92bd0cf96f616",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-9-el-ticket-de-soporte-enum-dataclass-y-composicion\">Ejercicio 9 \u00b7 El ticket de soporte: <code>Enum</code>, <code>dataclass</code> y composici\u00f3n</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.13</em></span>\n<span class=\"paragraph\">Modela un ticket de soporte con estas piezas:</span>\n<ol>\n<li><code>Prioridad</code>: <code>Enum</code> con <code>BAJA</code>, <code>MEDIA</code> y <code>ALTA</code>.</li>\n<li><code>EstadoTicket</code>: <code>Enum</code> con <code>ABIERTO</code>, <code>EN_CURSO</code> y <code>CERRADO</code>.</li>\n<li><code>Comentario</code>: <code>dataclass</code> <strong>inmutable</strong> (<code>frozen=True</code>) con <code>autor</code> y\n   <code>texto</code>; en <code>__post_init__</code> debe lanzar <code>ValueError</code> si el texto est\u00e1 vac\u00edo\n   o solo tiene espacios.</li>\n<li><code>Ticket(codigo, asunto, prioridad=Prioridad.MEDIA)</code>, que <strong>tiene</strong> una lista\n   de comentarios (composici\u00f3n) y empieza en <code>ABIERTO</code>:<ul>\n<li><code>comentar(comentario)</code>: a\u00f1ade el comentario; <code>ValueError</code> si el ticket est\u00e1\n <code>CERRADO</code>;</li>\n<li><code>avanzar()</code>: pasa de <code>ABIERTO</code> a <code>EN_CURSO</code> y de <code>EN_CURSO</code> a <code>CERRADO</code>;\n <code>ValueError</code> si ya est\u00e1 cerrado;</li>\n<li>propiedad <code>es_urgente</code>: <code>True</code> si la prioridad es <code>ALTA</code> y el ticket no\n est\u00e1 cerrado.</li>\n</ul>\n</li>\n</ol>\n<span class=\"paragraph\"><strong>Comprueba:</strong> crea un ticket de prioridad <code>ALTA</code>, a\u00f1ade un comentario, avanza\ndos veces y muestra el estado y <code>es_urgente</code> en cada paso. Despu\u00e9s intenta\navanzar de nuevo, comentar en un ticket cerrado, crear un comentario vac\u00edo y\nmodificar <code>comentario.texto</code>, mostrando el mensaje de cada error.</span>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 un <code>Enum</code> y no cadenas sueltas? \u00bfPor qu\u00e9\n<code>Comentario</code> es <code>frozen</code>? \u00bfPor qu\u00e9 <code>Ticket</code> <strong>tiene</strong> comentarios en lugar de\n<strong>ser</strong> un comentario (herencia)?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "d6b1ba1b66a9d88be042047ddef71a24",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "0b6811ee5341756d506338aad45fd042",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-10-exportadores-de-informes-ejercicio-integrador\">Ejercicio 10 \u00b7 Exportadores de informes (ejercicio integrador)</h2>\n<span class=\"paragraph\"><em>Nivel: integrador \u00b7 Cap\u00edtulos 1.10 a 1.13</em></span>\n<span class=\"paragraph\">TechShop necesita exportar el informe del d\u00eda en varios formatos y poder\n<strong>a\u00f1adir formatos nuevos sin tocar el c\u00f3digo que los usa</strong>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Clase base <code>Exportador</code>, con un atributo de clase <code>extension</code> (por defecto\n   <code>\"\"</code>), un m\u00e9todo <code>serializar(self, datos)</code> que <strong>lance\n   <code>NotImplementedError</code></strong> y un m\u00e9todo <code>exportar(self, datos, ruta_base)</code> que\n   calcule la ruta con <code>ruta_base.with_suffix(self.extension)</code>, escriba en ella\n   el texto de <code>serializar(datos)</code> (<code>utf-8</code>) y <strong>devuelva</strong> la ruta.</li>\n<li>Tres subclases que <strong>sobrescriban</strong> <code>extension</code> y <code>serializar</code>:<ul>\n<li><code>ExportadorJSON</code> (<code>.json</code>): <code>json.dumps(datos, ensure_ascii=False, indent=2)</code>;</li>\n<li><code>ExportadorCSV</code> (<code>.csv</code>): primera l\u00ednea con las claves separadas por <code>;</code> y\n una l\u00ednea por registro con los valores separados por <code>;</code>;</li>\n<li><code>ExportadorTexto</code> (<code>.txt</code>): una l\u00ednea por registro con el formato\n <code>c\u00f3digo \u00b7 cliente \u00b7 total \u20ac</code>.</li>\n</ul>\n</li>\n<li>Una subclase <code>ExportadorPDF</code> con <code>extension = \".pdf\"</code> que <strong>no</strong> implemente\n   <code>serializar</code> (es un formato todav\u00eda no disponible).</li>\n<li><code>exportar_todo(exportadores, datos, ruta_base)</code>: recorre los exportadores,\n   llama a <code>exportar</code> <strong>sin usar <code>isinstance</code></strong> y devuelve la lista de rutas\n   creadas. Si un exportador lanza <code>NotImplementedError</code>, muestra\n   <code>Formato no disponible: &lt;extensi\u00f3n&gt;</code> y <strong>sigue</strong> con el siguiente.</li>\n<li>Ejecuta <code>exportar_todo</code> con los cuatro exportadores sobre <code>datos_informe</code> y\n   muestra, de cada archivo creado, su nombre y su n\u00famero de l\u00edneas.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfd\u00f3nde est\u00e1 el polimorfismo en tu soluci\u00f3n? \u00bfQu\u00e9 habr\u00eda que\ncambiar en <code>exportar_todo</code> para a\u00f1adir un exportador a Markdown?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "55f73072e9751ff52f9db6b6ea06bbef",
+      "outputs": [],
+      "console": []
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlCL",
+      "code_hash": "7c5546a3a936e6475cc4672dac380710",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"antes-de-entregar\">Antes de entregar</h2>\n<ul class=\"task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He rellenado <code>alumno</code> al principio.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> No queda ninguna celda con error.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He escrito la respuesta en las celdas \u00abTu respuesta\u00bb donde se pide.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> Mis funciones y clases tienen docstring y nombres descriptivos.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> Mi c\u00f3digo tiene comentarios donde la l\u00f3gica no es evidente.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}

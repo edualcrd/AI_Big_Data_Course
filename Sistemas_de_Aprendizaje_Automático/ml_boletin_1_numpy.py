@@ -107,7 +107,7 @@ def _():
 
     import numpy as np
 
-    return (np,)
+    return np, time
 
 
 @app.cell(hide_code=True)
@@ -162,17 +162,20 @@ def _(np):
     }
 
     # 1. Una línea por array
+    # Usamos variables con prefijo "_" para que sean privadas de esta celda en Marimo
     for _nombre, _arr in arrays_ej1.items():
-            print(f"{_nombre}: ndim={_arr.ndim}, shape={_arr.shape}, size={_arr.size}, dtype={_arr.dtype}")
+        print(f"{_nombre}: ndim={_arr.ndim}, shape={_arr.shape}, size={_arr.size}, dtype={_arr.dtype}")
 
     # 2. size = producto de los números de shape
+    # np.prod multiplica todas las dimensiones de la tupla shape (4 * 7 * 3 = 84)
     assert ventas_tensor.size == np.prod(ventas_tensor.shape)
     assert ventas_tensor.size == 4 * 7 * 3
 
     # 3. Los tres «de una línea»
-    print("columna_vector:\n", columna_vector)
-    print("columna_matriz:\n", columna_matriz)
-    print("fila_matriz:\n", fila_matriz)
+    # Aunque guardan 3 números cada uno, su estructura (1D vs 2D columna vs 2D fila) es distinta
+    print("\ncolumna_vector (1D):\n", columna_vector)
+    print("\ncolumna_matriz (2D, 3x1):\n", columna_matriz)
+    print("\nfila_matriz (2D, 1x3):\n", fila_matriz)
     return
 
 
@@ -186,18 +189,19 @@ def _(mo):
 
     | Array | Tipo | Qué representa |
     |---|---|---|
-    | `precio_producto` | Escalar (0D) | El precio unitario de un solo producto en TechShop (24,90 €) |
-    | `visitas_semana` | Vector (1D) | El número de visitas registradas en cuatro periodos o productos. |
-    | `tabla_producto` | Matriz (2D) | Una tabla de 3 productos (filas) con 2 características cada uno: visitas y valoración (columnas). |
-    | `ventas_tensor` | Tensor (3D) | Un cubo de datos con 4 productos, 7 días de la semana y 3 medidas distintas por día. |
-    | `columna_vector` | Vector (1D) | Las visitas de los 3 productos extraídas como una lista plana sin estructura de columna. |
-    | `columna_matriz` | Matriz (2D) | Las mismas visitas de los 3 productos, pero manteniendo la formas de tabla de 3 filas × 1 columna. |
-    | `fila_matriz` | Matriz (2D) | Una tabla de una única observación (1 fila) con 3 características (3 columnas). |
+    | `precio_producto` | Escalar | Precio de un producto (24,90 €). |
+    | `visitas_semana` | Vector | Visitas en cuatro periodos o productos. |
+    | `tabla_producto` | Matriz | Tres productos con sus visitas y valoración. |
+    | `ventas_tensor` | Tensor | Cuatro productos, siete días y tres medidas por día. |
+    | `columna_vector` | Vector | Visitas de tres productos en una lista 1D. |
+    | `columna_matriz` | Matriz | Visitas de tres productos en formato tabla (3x1). |
+    | `fila_matriz` | Matriz | Un producto con tres características (1x3). |
 
     **Preguntas.**
 
-    1. Porque un array de NumPy solo puede almacenar un solo tipo de dato (dtype) en todos sus elementos. Como la segunda columna contiene decimales (4.2, 4.8, 2.5), NumPy nos da automáticamente los enteros de las visitas a float64 para que no perdamos los decimales.
-    2. Pasaría columna_matriz (forma (3, 1)) como X, porque scikit-leanr obliga que las características sean siempre una matriz 2D de forma (n_observaciones, n_caracteristicas), incluso cuando solo hay una característica. Pasaría columna_vector (forma (3,1)) como "y" porque la variable objetivo debe ser un vector 1D con un valor por cada observación.
+    1. Porque un array de NumPy solo admite un tipo de dato; al haber decimales en la valoración, convierte todo a float64 para no perder precisión.
+
+    2. Pasaría columna_matriz como X porque scikit-learn exige una matriz 2D para las características, y columna_vector como y porque el objetivo debe ser un vector 1D.
     """)
     return
 
@@ -247,27 +251,36 @@ def _(np):
     stock_almacen = np.array([100, 120, 90], dtype=np.int8)
 
     # 1. Mezcla de tipos
+    # NumPy fuerza un único dtype común: int + float -> float64; números + str -> cadena Unicode (<U32)
     arr_numeros = np.array(mezcla_numeros)
     arr_texto = np.array(mezcla_con_texto)
     print("arr_numeros:", arr_numeros, "| dtype:", arr_numeros.dtype)
     print("arr_texto:", arr_texto, "| dtype:", arr_texto.dtype)
 
     # 2. Decimales a enteros: truncar frente a redondear
+    # astype(int) corta la parte decimal sin redondear (4.8 -> 4)
     val_truncadas = valoraciones_decimales.astype(int)
+    # Forma correcta: redondeamos al entero más cercano antes de cambiar el tipo
     val_redondeadas = np.round(valoraciones_decimales).astype(int)
     print("Truncadas con astype(int):", val_truncadas)
     print("Redondeadas y luego int:", val_redondeadas)
 
     # 3. Desbordamiento
+    # int8 solo llega hasta 127; al sumar 50, los valores dan la vuelta a negativos sin avisar
     stock_desbordado = stock_almacen + 50
+    # Convertimos primero a int64 para tener margen de sobra antes de sumar
     stock_correcto = stock_almacen.astype(np.int64) + 50
     print("Desbordado (int8 + 50):", stock_desbordado, "| dtype:", stock_desbordado.dtype)
     print("Corregido (int64 + 50):", stock_correcto, "| dtype:", stock_correcto.dtype)
 
     # 4. Funciones de creación
+    # linspace incluye ambos extremos y calcula automáticamente el paso entre los 5 valores
     precios_equi = np.linspace(10, 50, 5)
+    # zeros recibe la forma como una tupla (filas, columnas)
     matriz_ceros = np.zeros((3, 4), dtype=float)
+    # eye(3) genera la matriz identidad cuadrada de 3x3 (unos en la diagonal)
     matriz_identidad = np.eye(3)
+    # arange excluye el límite superior (100), por lo que genera 0, 25, 50 y 75
     enteros_salto = np.arange(0, 100, 25)
 
     for _nom, _a in [
@@ -285,11 +298,9 @@ def _(mo):
     mo.md(r"""
     **Tu respuesta**
 
-    - Mezcla con texto: Como todos los elementos de un array deben compartir el mismo dtype, NumPy busca el tipo más general capaz de representar todos los valores sin perder información. Un número puede representarse como texto ("3", "4.5"), pero un texto genérico no siempre puede convertirse a número; por eso todo el array pasa a ser de cadenas (`<U32`), lo que impide hacer cálculos aritméticos directamente sobre él.
-
-    - Peligro del apartado 3: Un int solo almacena valores entre -128 y 127. Al sumar 50 a [100, 120, 90], el resultado supera 127 y da la vuelta a números negativos ([-106, -86, -116]) de forma silenciosa, sin lanzar ninguna excepción. En producción o en un modelo de ML esto introduce datos corruptos imposibles de detectar si no se comprueba el tipo o el rango.
-
-    - Error en np.zeros(3, 4): Lanzaría un TypeError: Cannot interpret '4' as a data type, porque el primer argumento de np.zeros es la forma (shape) y el segundo es el dtype. Para crear una matriz de 3 × 4 hay que pasar las dimensiones agrupadas en una tupla: np.zeros((3, 4)).
+    Mezcla con texto: NumPy exige un único dtype para todo el array; como un número puede pasarse a texto pero no siempre al revés, convierte todo a cadenas.
+    Peligro del apartado 3: int8 solo llega hasta 127 y al superarlo se desborda a números negativos sin dar error, corrompiendo los datos en silencio.
+    np.zeros(3, 4): Da TypeError porque el segundo argumento es el dtype, no las columnas. Se escribe pasando una tupla: np.zeros((3, 4)).
     """)
     return
 
@@ -341,29 +352,39 @@ def _(np):
     tensor_ventas = np.arange(8 * 7 * 2).reshape(8, 7, 2)
 
     # 1. X e y
+    # column_stack apila vectores 1D como columnas para formar la matriz de características (n, p)
     X_ej3 = np.column_stack([visitas, valoraciones, precios])
+    # Copiamos unidades para no referenciar directamente el array original
     y_ej3 = unidades.copy()
     print(f"X_ej3: shape={X_ej3.shape}, dtype={X_ej3.dtype}")
     print(f"y_ej3: shape={y_ej3.shape}, dtype={y_ej3.dtype}")
+
+    # Comprobamos los requisitos de forma que exige scikit-learn: X 2D, y 1D y mismas filas
     assert X_ej3.ndim == 2
     assert y_ej3.ndim == 1
     assert X_ej3.shape[0] == y_ej3.shape[0]
 
     # 2. Una sola característica
-    X_visitas_reshape = visitas.reshape(-1, 1)
-    X_visitas_newaxis = visitas[:, np.newaxis]
+    # Dos formas equivalentes de pasar de (8,) a matriz columna (8, 1)
+    X_visitas_reshape = visitas.reshape(-1, 1)  # -1 calcula automáticamente las 8 filas
+    X_visitas_newaxis = visitas[:, np.newaxis]  # añade un eje nuevo en las columnas
+    # reshape(1, -1) crea una sola fila con 8 columnas (1 observación de 8 características)
     visitas_fila = visitas.reshape(1, -1)
+
     print("visitas.shape:", visitas.shape)
     print("X_visitas_reshape.shape:", X_visitas_reshape.shape)
     print("X_visitas_newaxis.shape:", X_visitas_newaxis.shape)
     print("visitas_fila.shape:", visitas_fila.shape)
 
     # 3. De tensor a matriz, una fila por producto
+    # Fijamos 8 filas (productos) y dejamos que -1 aplane los 7 días × 2 medidas en 14 columnas
     matriz_ventas_ok = tensor_ventas.reshape(8, -1)
     print("matriz_ventas_ok.shape:", matriz_ventas_ok.shape)
+    # Verificamos que la fila 0 contiene exactamente los datos aplanados del producto 0
     assert np.array_equal(matriz_ventas_ok[0], tensor_ventas[0].ravel())
 
     # 4. El reshape que no avisa
+    # Como 112 elementos son divisibles entre 7, NumPy crea (7, 16) sin error, pero mezcla productos
     matriz_ventas_mal = tensor_ventas.reshape(7, -1)
     print("matriz_ventas_mal.shape:", matriz_ventas_mal.shape)
     print("¿Coincide la fila 0 con el producto 0?:", np.array_equal(matriz_ventas_mal[0], tensor_ventas[0].ravel()))
@@ -375,9 +396,8 @@ def _(mo):
     mo.md(r"""
     **Tu respuesta**
 
-    - Mensaje de scikit-learn y solución: Si se pasa visitas con forma (8,) como X, scikit-learn lanza un ValueError: Expected 2D array, got 1D array instead y sugiere explícitamente redimensionarlo con .reshape(-1, 1) (si es una sola característica con 8 observaciones) o .reshape(1, -1) (si fuera una sola observación con 8 características). En este caso se arregla con visitas.reshape(-1, 1) o visitas[:, np.newaxis].
-
-    - Por qué no da error el apartado 4: tensor_ventas tiene 8 * 7 * 2 = 112 elementos. Como 112 es divisible entre 7 (112 / 7 = 16), NumPy acepta reshape(7, -1) y crea una matriz (7, 16) sin quejarse. Sin embargo, el resultado es semánticamente incorrecto: al leer los datos en orden secuencial, cada fila mezcla días y medidas de productos distintos, rompiendo la correspondencia entre filas y productos.
+    scikit-learn daría un ValueError avisando de que esperaba un array 2D y recibió uno 1D. Se arregla con visitas.reshape(-1, 1) o visitas[:, np.newaxis].
+    El apartado 4 no da error porque 112 elementos son divisibles entre 7 (forma 7x16), pero está mal porque mezcla días y medidas de productos distintos en cada fila.
     """)
     return
 
@@ -436,19 +456,43 @@ def _(np):
     ])
 
     # 1. Elementos, columna y fila
-    # Escribe aquí tu código
+    # Fila 1 = monitor, columna 2 = marzo
+    print("Monitor en marzo:", unidades_mensuales[1, 2])
+    # ":" selecciona todas las filas; "-1" selecciona la última columna (junio)
+    print("Todos los productos en junio:", unidades_mensuales[:, -1])
+    # Un único índice devuelve la fila completa (fila 3 = portátil)
+    print("Fila completa del portátil:", unidades_mensuales[3])
 
     # 2. Submatrices con slicing
-    # Escribe aquí tu código
+    # ":3" toma filas 0, 1 y 2; "-3:" toma las tres últimas columnas (abr, may, jun)
+    sub_3x3 = unidades_mensuales[:3, -3:]
+    # "::2" recorre las columnas de principio a fin con paso 2 (ene, mar, may)
+    sub_alternos = unidades_mensuales[:, ::2]
+    print("Tres primeros productos × tres últimos meses (shape =", sub_3x3.shape, "):\n", sub_3x3)
+    print("Meses alternos ene/mar/may (shape =", sub_alternos.shape, "):\n", sub_alternos)
 
     # 3. Lista de índices
-    # Escribe aquí tu código
+    # Indexación avanzada (fancy indexing): reutilizamos la misma lista para mantener nombres y datos alineados
+    indices_sel = [0, 4, 5]
+    print("Productos seleccionados:", productos_nombres[indices_sel])
+    print("Ventas seleccionadas:\n", unidades_mensuales[indices_sel])
 
     # 4. Corregir sobre una copia
-    # Escribe aquí tu código
+    # Trabajamos sobre .copy() para proteger el array original de modificaciones
+    unidades_corregidas = unidades_mensuales.copy()
+    unidades_corregidas[4, 3] = 240  # fila 4 (hub), columna 3 (abril)
+    unidades_corregidas[3, 0] = 24   # fila 3 (portátil), columna 0 (enero)
+    print("Portátil corregido:", unidades_corregidas[3])
+    print("Hub corregido:", unidades_corregidas[4])
+    # Comprobamos que los datos originales siguen intactos
+    assert unidades_mensuales[4, 3] == 230 and unidades_mensuales[3, 0] == 20
 
     # 5. Formas
-    # Escribe aquí tu código
+    # Indexar con entero reduce dimensión; indexar con lista o slice mantiene las 2 dimensiones
+    print("[:, 1]   ->", unidades_mensuales[:, 1].shape)
+    print("[:, [1]] ->", unidades_mensuales[:, [1]].shape)
+    print("[1]      ->", unidades_mensuales[1].shape)
+    print("[1:2]    ->", unidades_mensuales[1:2].shape)
     return
 
 
@@ -457,7 +501,8 @@ def _(mo):
     mo.md(r"""
     **Tu respuesta**
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    unidades_mensuales[1:4] no incluye la fila 4 porque en Python el límite superior del slicing es exclusivo (devuelve filas 1, 2 y 3).
+    [:, 1] devuelve un vector 1D de forma (6,) (útil para y o cálculos simples), mientras que [:, [1]] mantiene las 2 dimensiones con forma (6, 1) (necesario para X en scikit-learn o broadcasting).
     """)
     return
 
@@ -504,7 +549,7 @@ def _(mo):
 
 
 @app.cell
-def _(np):
+def _(np, time):
     # Datos del ejercicio (no los modifiques)
     precios_prod = np.array([43.96, 186.45, 59.90, 312.00, 27.50, 94.38])
     costes_prod = np.array([30.00, 140.00, 41.50, 250.00, 18.20, 70.00])
@@ -514,16 +559,50 @@ def _(np):
     lista_millon = precios_millon.tolist()
 
     # 1. Importes, precio con IVA y margen
-    # Escribe aquí tu código
+    # Todas las operaciones se aplican elemento a elemento sobre todo el array a la vez
+    importes = precios_prod * unidades_prod
+    precios_iva = np.round(precios_prod * 1.21, 2)
+    margen_pct = np.round((precios_prod - costes_prod) / precios_prod * 100, 1)
+    print("Importes:", importes)
+    print("Precios con IVA:", precios_iva)
+    print("Margen (%):", margen_pct)
 
     # 2. Limitar descuentos y logaritmo
-    # Escribe aquí tu código
+    # np.clip recorta los valores al intervalo [0, 30] sin necesidad de condicionales
+    descuentos_limitados = np.clip(descuentos_pedidos, 0, 30)
+    # np.log aplica el logaritmo neperiano de forma vectorizada
+    log_importes = np.round(np.log(importes), 2)
+    print("Descuentos limitados:", descuentos_limitados)
+    print("Logaritmo de importes:", log_importes)
 
     # 3. Comparar decimales
-    # Escribe aquí tu código
+    # Cambiamos el orden de las multiplicaciones para comprobar los redondeos de coma flotante
+    imp_iva_a = (precios_prod * 1.21) * unidades_prod
+    imp_iva_b = precios_prod * (unidades_prod * 1.21)
+    print("¿Iguales con == (.all())?:", (imp_iva_a == imp_iva_b).all())
+    # np.allclose compara teniendo en cuenta una tolerancia numérica muy pequeña
+    print("¿Iguales con np.allclose?:", np.allclose(imp_iva_a, imp_iva_b))
+    # flatnonzero devuelve los índices donde la comparación exacta falla
+    print("Posiciones que difieren con ==:", np.flatnonzero(imp_iva_a != imp_iva_b))
 
     # 4. Bucle frente a vectorización
-    # Escribe aquí tu código
+    # Medimos primero la list comprehension de Python sobre 1 millón de elementos
+    _t0 = time.perf_counter()
+    res_lista = [p * 1.21 for p in lista_millon]
+    _t1 = time.perf_counter()
+
+    # Medimos ahora la multiplicación vectorizada en NumPy
+    res_numpy = precios_millon * 1.21
+    _t2 = time.perf_counter()
+
+    # Pasamos los tiempos de segundos a milisegundos
+    ms_lista = (_t1 - _t0) * 1000
+    ms_numpy = (_t2 - _t1) * 1000
+    print(f"List comprehension: {ms_lista:.2f} ms")
+    print(f"NumPy vectorizado:  {ms_numpy:.2f} ms")
+    print(f"Aceleración:        {ms_lista / ms_numpy:.1f}x más rápido")
+    # Verificamos que ambos métodos producen los mismos resultados
+    assert np.allclose(res_lista, res_numpy)
     return
 
 
@@ -532,7 +611,9 @@ def _(mo):
     mo.md(r"""
     **Tu respuesta**
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    NumPy es más rápido porque guarda los datos contiguos en memoria y ejecuta los bucles compilados en C en lugar de interpretados en Python.
+    == falla por diferencias mínimas de redondeo en coma flotante al cambiar el orden de las multiplicaciones.
+    No compensa vectorizar con muy pocos datos, cuando cada paso depende secuencialmente del anterior o si genera matrices intermedias que agotan la RAM.
     """)
     return
 
@@ -586,19 +667,39 @@ def _(np):
     y_cat = unidades_cat
 
     # 1. Populares
-    # Escribe aquí tu código
+    # La comparación genera un array booleano; en NumPy True=1 y False=0
+    populares = visitas_cat > 250
+    # sum() cuenta cuántos True hay; mean() devuelve la proporción (entre 0 y 1)
+    print(f"Productos populares: {populares.sum()} ({populares.mean() * 100:.1f}%)")
 
     # 2. Mucho tráfico y mala valoración
-    # Escribe aquí tu código
+    # Combinamos dos condiciones con el operador bit a bit "&" y paréntesis obligatorios
+    trampa = populares & (valoraciones_cat < 3.0)
+    # flatnonzero devuelve las posiciones (índices) donde la máscara es True
+    print(f"Productos trampa: {trampa.sum()} | posiciones: {np.flatnonzero(trampa)}")
 
     # 3. Filtrar X e y con la misma máscara
-    # Escribe aquí tu código
+    # Aplicar exactamente la misma máscara garantiza que cada fila de X sigue correspondiendo a su y
+    X_pop = X_cat[populares]
+    y_pop = y_cat[populares]
+    assert X_pop.shape[0] == y_pop.shape[0]
+    # "~populares" niega la máscara para seleccionar el resto de productos
+    print(f"Unidades medias -> populares: {y_pop.mean():.1f} | resto: {y_cat[~populares].mean():.1f}")
 
     # 4. Corregir valoraciones fuera de rango en una copia
-    # Escribe aquí tu código
+    fuera_rango = valoraciones_cat > 5.0
+    print("Valoraciones mayores que 5:", fuera_rango.sum())
+    # Creamos una copia y sobrescribimos solo las posiciones marcadas como True
+    valoraciones_limpias = valoraciones_cat.copy()
+    valoraciones_limpias[fuera_rango] = 5.0
+    # Comprobamos la corrección y que el array original no se ha alterado
+    assert valoraciones_limpias.max() == 5.0
+    assert valoraciones_cat.max() > 5.0
 
     # 5. Etiquetas con np.where
-    # Escribe aquí tu código
+    # np.where(condición, valor_si_True, valor_si_False) actúa como un if/else vectorizado
+    etiquetas_ventas = np.where(unidades_cat > np.median(unidades_cat), "alta", "baja")
+    print(f"Etiquetas -> alta: {(etiquetas_ventas == 'alta').sum()} | baja: {(etiquetas_ventas == 'baja').sum()}")
     return
 
 
@@ -607,7 +708,8 @@ def _(mo):
     mo.md(r"""
     **Tu respuesta**
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    and falla con ValueError porque espera un único booleano, no un array. Se escribe con & y paréntesis: (visitas_cat > 250) & (valoraciones_cat < 3.0).
+    Si filtras X pero no y, se rompe la alineación: tendrán distinto número de filas o emparejarán cada producto con ventas que no son suyas.
     """)
     return
 
@@ -668,19 +770,56 @@ def _(np):
     ])
 
     # 1. Resúmenes globales y por eje
-    # Escribe aquí tu código
+    # Sin axis, la operación resume todos los elementos de la matriz en un único escalar
+    total_global = ventas_semana.sum()
+    media_global = ventas_semana.mean()
+    # axis=1 recorre las columnas (días) para dar un valor por cada fila (categoría)
+    media_cat = ventas_semana.mean(axis=1)
+    # axis=0 recorre las filas (categorías) para dar un valor por cada columna (día)
+    media_dia = ventas_semana.mean(axis=0)
+
+    print(f"Total global: {total_global} € | Media global: {media_global:.1f} €")
+    print(f"Media por categoría (shape={media_cat.shape}): {np.round(media_cat, 1)}")
+    print(f"Media por día (shape={media_dia.shape}): {np.round(media_dia, 1)}")
 
     # 2. Categoría con más ventas y día con menos
-    # Escribe aquí tu código
+    totales_cat = ventas_semana.sum(axis=1)
+    totales_dia = ventas_semana.sum(axis=0)
+    # argmax/argmin devuelven el índice del extremo, que usamos para indexar los nombres
+    print("Categoría con más ventas:", categorias[np.argmax(totales_cat)])
+    print("Día con menos ventas:", dias[np.argmin(totales_dia)])
 
     # 3. Ranking de categorías
-    # Escribe aquí tu código
+    # argsort ordena de menor a mayor; [::-1] invierte el orden para obtener de mayor a menor
+    orden_cat = np.argsort(totales_cat)[::-1]
+    print("Ranking de categorías (mayor a menor):")
+    for _i in orden_cat:
+        print(f"  {categorias[_i]}: {totales_cat[_i]} €")
 
     # 4. Cuartiles y valores atípicos
-    # Escribe aquí tu código
+    # Calculamos Q1 (percentil 25) y Q3 (percentil 75) sobre toda la matriz aplanada
+    q1, q3 = np.percentile(ventas_semana, [25, 75])
+    iqr = q3 - q1
+    umbral_inf = q1 - 1.5 * iqr
+    umbral_sup = q3 + 1.5 * iqr
+    print(f"Q1={q1:.2f}, Q3={q3:.2f}, IQR={iqr:.2f}")
+    print(f"Umbral inferior: {umbral_inf:.2f} € | Umbral superior: {umbral_sup:.2f} €")
+
+    # Un valor es atípico si cae por debajo del umbral inferior O ("|") por encima del superior
+    mascara_atipicos = (ventas_semana < umbral_inf) | (ventas_semana > umbral_sup)
+    # np.where con un solo argumento devuelve las coordenadas (filas, columnas) de los True
+    filas_at, cols_at = np.where(mascara_atipicos)
+    print("Valores atípicos detectados:")
+    for _f, _c in zip(filas_at, cols_at):
+        print(f"  {categorias[_f]} - {dias[_c]}: {ventas_semana[_f, _c]} €")
 
     # 5. Correlación y acumulado
-    # Escribe aquí tu código
+    # corrcoef devuelve una matriz 2x2; el elemento [0, 1] es la correlación entre las dos series
+    corr_audio_perif = np.corrcoef(ventas_semana[0], ventas_semana[1])[0, 1]
+    # cumsum acumula las ventas día a día a lo largo de la semana (fila 3 = Portátiles)
+    acum_portatiles = np.cumsum(ventas_semana[3])
+    print(f"Correlación Audio vs Periféricos: {corr_audio_perif:.2f}")
+    print("Acumulado semanal de Portátiles:", acum_portatiles)
     return
 
 
@@ -689,7 +828,9 @@ def _(mo):
     mo.md(r"""
     **Tu respuesta**
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    axis=0 devuelve forma (7,) (colapsa filas) y axis=1 devuelve forma (5,) (hace desaparecer las columnas).
+    No es razonable llamar atípicos a esos valores de Portátiles: son normales en su categoría y solo destacan por mezclar categorías de escalas muy distintas; habría que calcular el IQR por categoría (axis=1). Además, el umbral inferior negativo no tiene sentido porque no existen ventas negativas.
+    La correlación de 0.96 no implica causalidad: ambas categorías suben los mismos días por un factor externo común (el fin de semana).
     """)
     return
 
@@ -756,19 +897,64 @@ def _(np):
 
 
     # 1. El contagio de NaN
-    # Escribe aquí tu código
+    # mean() se contagia y devuelve nan; nanmean() ignora los valores faltantes
+    print("mean():", valoraciones_nan.mean())
+    print("nanmean():", np.nanmean(valoraciones_nan))
+    # Forma correcta de detectar NaN: np.isnan()
+    print("Número de NaN con np.isnan:", np.isnan(valoraciones_nan).sum())
+    # Por definición IEEE 754, NaN != NaN, así que "== np.nan" siempre devuelve 0
+    print("Resultado de (valoraciones_nan == np.nan).sum():", (valoraciones_nan == np.nan).sum())
 
     # 2. Opción A: eliminar, manteniendo X e y alineadas
-    # Escribe aquí tu código
+    # Seleccionamos las filas donde la columna 1 (valoraciones) NO es NaN
+    mascara_validos = ~np.isnan(X_nan[:, 1])
+    X_sin_nan = X_nan[mascara_validos]
+    y_sin_nan = y_nan[mascara_validos]
+    print(f"X_sin_nan.shape: {X_sin_nan.shape} | y_sin_nan.shape: {y_sin_nan.shape}")
+    # Comprobamos limpieza total y alineación de filas
+    assert not np.isnan(X_sin_nan).any()
+    assert X_sin_nan.shape[0] == y_sin_nan.shape[0]
 
     # 3. Opción B: imputar la mediana en una copia
-    # Escribe aquí tu código
+    # Trabajamos sobre una copia para no alterar X_nan
+    X_imputado = X_nan.copy()
+    mediana_val = np.nanmedian(X_imputado[:, 1])
+    # Sustituimos solo las posiciones NaN de la columna 1 por la mediana calculada
+    X_imputado[np.isnan(X_imputado[:, 1]), 1] = mediana_val
+    print(f"Mediana usada: {mediana_val}")
+    print(f"NaN en copia: {np.isnan(X_imputado).sum()} | NaN en original: {np.isnan(X_nan).sum()}")
 
     # 4. La función del compañero y la versión segura
-    # Escribe aquí tu código
+    # Comprobamos que la función del compañero muta el argumento original (efecto secundario)
+    copia_comp = valoraciones_nan.copy()
+    _res_comp = imputar_con_media(copia_comp)
+    print("NaN en la copia tras imputar_con_media:", np.isnan(copia_comp).sum())
+
+    def imputar_con_media_segura(columna):
+        """Rellena los NaN con la media trabajando sobre una copia para no mutar la entrada."""
+        _copia = columna.copy()
+        _copia[np.isnan(_copia)] = np.nanmean(_copia)
+        return _copia
+
+    copia_entrada = valoraciones_nan.copy()
+    res_seguro = imputar_con_media_segura(copia_entrada)
+    print("NaN en entrada tras versión segura:", np.isnan(copia_entrada).sum())
+    print("NaN en resultado seguro:", np.isnan(res_seguro).sum())
+    # shares_memory confirma que ambos arrays ocupan zonas independientes en RAM
+    print("¿Comparten memoria?:", np.shares_memory(copia_entrada, res_seguro))
 
     # 5. Vista o copia
-    # Escribe aquí tu código
+    copia_trabajo = valoraciones_nan.copy()
+    # El slicing básico devuelve una VISTA (comparte memoria con copia_trabajo)
+    vista_cinco = copia_trabajo[:5]
+    # El filtrado con máscara booleana devuelve siempre una COPIA independiente
+    seleccion = copia_trabajo[copia_trabajo > 4]
+    print("vista_cinco.base is copia_trabajo:", vista_cinco.base is copia_trabajo)
+    print("seleccion.base is copia_trabajo:", seleccion.base is copia_trabajo)
+
+    # Al modificar la vista, el cambio se refleja automáticamente en el array base
+    vista_cinco[0] = 0.0
+    print("copia_trabajo[0] tras modificar vista_cinco[0]:", copia_trabajo[0])
     return
 
 
@@ -777,7 +963,8 @@ def _(mo):
     mo.md(r"""
     **Tu respuesta**
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    Con solo 10 datos conviene imputar con la mediana. Eliminar hace perder el 20 % del dataset y puede sesgarlo; imputar inventa datos y reduce la varianza real.
+    La función del compañero es peligrosa porque modifica el array original en el sitio (sin .copy()), alterando datos fuera de la función sin avisar.
     """)
     return
 
@@ -845,16 +1032,50 @@ def _(np):
     nuevo = np.array([175, 4.7, 307.00])   # visitas, valoración, precio
 
     # 1. Estandarizar por columnas
-    # Escribe aquí tu código
+    # Calculamos media y desviación típica de cada característica (axis=0 -> forma (3,))
+    medias_prod = X_prod.mean(axis=0)
+    desvios_prod = X_prod.std(axis=0)
+    # Por broadcasting, (12, 3) opera contra (3,) restando y dividiendo columna a columna
+    X_prod_est = (X_prod - medias_prod) / desvios_prod
+    print(f"Shapes -> medias: {medias_prod.shape}, desvios: {desvios_prod.shape}, X_prod_est: {X_prod_est.shape}")
+    # Verificamos que cada columna estandarizada queda centrada en 0 y con desviación 1
+    assert np.allclose(X_prod_est.mean(axis=0), 0)
+    assert np.allclose(X_prod_est.std(axis=0), 1)
 
     # 2. Porcentajes por fila con keepdims
-    # Escribe aquí tu código
+    # keepdims=True mantiene la forma (5, 1) para poder dividir cada fila de (5, 3) entre su total
+    pct_canal = ventas_canal / ventas_canal.sum(axis=1, keepdims=True) * 100
+    print("Distribución porcentual por producto:\n", np.round(pct_canal, 1))
+    assert np.allclose(pct_canal.sum(axis=1), 100)
+
+    # Sin keepdims, el total tiene forma (5,), que no es compatible con (5, 3) al alinear por la derecha
+    try:
+        _ = ventas_canal / ventas_canal.sum(axis=1)
+    except ValueError as _e:
+        print("Error sin keepdims:", _e)
 
     # 3. Producto más parecido con las unidades originales
-    # Escribe aquí tu código
+    # Distancia euclídea entre cada fila de X_prod y el vector "nuevo" usando broadcasting
+    dist_orig = np.sqrt(((X_prod - nuevo) ** 2).sum(axis=1))
+    # argsort devuelve los índices ordenados de menor a mayor distancia; nos quedamos con los 3 primeros
+    top3_orig = np.argsort(dist_orig)[:3]
+    print("\nTop 3 más parecidos (unidades originales):")
+    for _idx in top3_orig:
+        print(f"  Índice {_idx:2d} | dist = {dist_orig[_idx]:6.2f} | fila = {X_prod[_idx]}")
 
     # 4. Producto más parecido estandarizando
-    # Escribe aquí tu código
+    # Estandarizamos "nuevo" usando las MISMAS medias y desvíos de X_prod (regla clave en ML)
+    nuevo_est = (nuevo - medias_prod) / desvios_prod
+    dist_est = np.sqrt(((X_prod_est - nuevo_est) ** 2).sum(axis=1))
+    top3_est = np.argsort(dist_est)[:3]
+    print("\nTop 3 más parecidos (estandarizado):")
+    for _idx in top3_est:
+        print(f"  Índice {_idx:2d} | dist = {dist_est[_idx]:6.2f} | fila = {X_prod[_idx]}")
+
+    # Comparación directa entre el ganador sin estandarizar y el ganador estandarizado
+    print(f"\nNuevo producto:               {nuevo}")
+    print(f"Más cercano sin estandarizar: {X_prod[top3_orig[0]]} (índice {top3_orig[0]})")
+    print(f"Más cercano estandarizando:   {X_prod[top3_est[0]]} (índice {top3_est[0]})")
     return
 
 
@@ -863,7 +1084,10 @@ def _(mo):
     mo.md(r"""
     **Tu respuesta**
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    En (X_prod - medias_prod), X_prod es (12, 3) y medias_prod es (3,). NumPy alinea por la derecha y estira virtualmente las medias 12 veces para restar cada columna.
+    Sin keepdims falla porque intenta dividir (5, 3) entre (5,) y las últimas dimensiones (3 y 5) no coinciden.
+
+    Al estandarizar cambia el ganador porque sin hacerlo dominan las columnas con números grandes (visitas y precio) e ignoran la valoración. El resultado estandarizado (índice 7) es más razonable porque pesa las tres variables por igual.
     """)
     return
 
@@ -918,31 +1142,98 @@ def _(mo):
 
 
 @app.cell
-def _():
+def _(np):
     # Datos del ejercicio (no los modifiques)
     semilla = 2026
     n_productos = 200
 
     # 1. Simulación reproducible
-    # Escribe aquí tu código
+    # Creamos un generador moderno con semilla fija para que los resultados sean repetibles
+    _rng10 = np.random.default_rng(semilla)
+    visitas_sim = _rng10.integers(50, 500, size=n_productos)            # enteros en [50, 499]
+    valoracion_sim = np.round(_rng10.uniform(1, 5, size=n_productos), 1) # decimales en [1, 5]
+    ruido_sim = _rng10.normal(0, 12, size=n_productos)                  # ruido gaussiano N(0, 12)
+    # Generamos el objetivo con una relación lineal más ruido y redondeamos a enteros
+    unidades_sim = np.round(0.3 * visitas_sim + 15 * valoracion_sim + ruido_sim).astype(int)
+
+    # Construimos matriz de características X (200, 2) y vector objetivo y (200,)
+    X_sim = np.column_stack([visitas_sim, valoracion_sim])
+    y_sim = unidades_sim
+    assert X_sim.shape == (200, 2)
+    assert y_sim.shape == (200,)
+    print("3 primeras filas de X:\n", X_sim[:3])
+    print("3 primeros valores de y:", y_sim[:3])
 
     # 2. Reproducibilidad
-    # Escribe aquí tu código
+    # Al crear un segundo generador con la misma semilla, la secuencia aleatoria debe ser idéntica
+    _rng10_rep = np.random.default_rng(semilla)
+    visitas_rep = _rng10_rep.integers(50, 500, size=n_productos)
+    assert np.array_equal(visitas_sim, visitas_rep)
+    print("Reproducibilidad comprobada con éxito.")
 
     # 3. Reparto entrenamiento / prueba
-    # Escribe aquí tu código
+    # Barajamos los índices del 0 al 199 sin repetición y cortamos en 160 / 40
+    indices_perm = _rng10.permutation(n_productos)
+    idx_ent, idx_prueba = indices_perm[:160], indices_perm[160:]
+    X_ent, X_prueba = X_sim[idx_ent], X_sim[idx_prueba]
+    y_ent, y_prueba = y_sim[idx_ent], y_sim[idx_prueba]
+    print(f"Shapes -> X_ent: {X_ent.shape}, X_prueba: {X_prueba.shape}, y_ent: {y_ent.shape}, y_prueba: {y_prueba.shape}")
+    # Verificamos que no hay fuga de datos (ningún índice está en ambos conjuntos)
+    assert not np.isin(idx_ent, idx_prueba).any()
 
     # 4. Predicción y comparación con la referencia
-    # Escribe aquí tu código
+    w_ini = np.array([0.25, 12.0])
+    b_ini = 0.0
+    # Producto matricial X @ w + b para obtener una predicción por cada producto de prueba
+    pred_ini = X_prueba @ w_ini + b_ini
+    # MAE (Mean Absolute Error): media del valor absoluto de los errores
+    mae_modelo = np.abs(y_prueba - pred_ini).mean()
+    # Referencia (baseline): predecir siempre la media del conjunto de entrenamiento
+    mae_ref = np.abs(y_prueba - y_ent.mean()).mean()
+    mejora_pct = (mae_ref - mae_modelo) / mae_ref * 100
+    print(f"pred_ini.shape: {pred_ini.shape}")
+    print(f"MAE modelo inicial: {mae_modelo:.2f} | MAE referencia: {mae_ref:.2f} | Mejora: {mejora_pct:.1f}%")
 
     # 5. Ajuste a mano (se elige con el entrenamiento)
-    # Escribe aquí tu código
+    combinaciones = [
+        (np.array([0.25, 12.0]), 0.0),
+        (np.array([0.28, 14.0]), 0.0),
+        (np.array([0.30, 15.0]), 0.0),
+        (np.array([0.31, 14.5]), -2.0),
+    ]
+    mejor_mae_ent = np.inf
+    mejor_comb = None
+
+    print("\nAjuste manual (evaluado en entrenamiento):")
+    print(f"{'w':<16} | {'b':>5} | {'MAE ent.':>8}")
+    print("-" * 36)
+    for _w, _b in combinaciones:
+        # Evaluamos cada candidato ÚNICAMENTE sobre entrenamiento para no hacer trampa con prueba
+        _mae_e = np.abs(y_ent - (X_ent @ _w + _b)).mean()
+        print(f"{str(_w):<16} | {_b:5.1f} | {_mae_e:8.2f}")
+        if _mae_e < mejor_mae_ent:
+            mejor_mae_ent = _mae_e
+            mejor_comb = (_w, _b)
+
+    # Una vez elegida la mejor combinación, la evaluamos en el conjunto de prueba
+    _w_best, _b_best = mejor_comb
+    mae_mejor_prueba = np.abs(y_prueba - (X_prueba @ _w_best + _b_best)).mean()
+    print(f"Mejor combinación elegida: w={_w_best}, b={_b_best} -> MAE en prueba: {mae_mejor_prueba:.2f}")
 
     # 6. Formas y diferencia entre * y @
-    # Escribe aquí tu código
+    print("\nX_ent.T.shape:", X_ent.T.shape)               # transpuesta: (2, 160)
+    print("(X_ent.T @ X_ent).shape:", (X_ent.T @ X_ent).shape)  # producto matricial: (2, 2)
+    print("(X_ent * w_ini).shape:", (X_ent * w_ini).shape)      # multiplicación elemento a elemento: (160, 2)
 
     # 7. Ampliación (opcional): mínimos cuadrados
-    # Escribe aquí tu código
+    # Añadimos una columna de unos a X para que lstsq estime también el término independiente (sesgo b)
+    X_ent_aug = np.column_stack([X_ent, np.ones(X_ent.shape[0])])
+    X_prueba_aug = np.column_stack([X_prueba, np.ones(X_prueba.shape[0])])
+    # lstsq resuelve el ajuste lineal óptimo por mínimos cuadrados sobre entrenamiento
+    params_lstsq, _, _, _ = np.linalg.lstsq(X_ent_aug, y_ent, rcond=None)
+    pred_lstsq = X_prueba_aug @ params_lstsq
+    mae_lstsq = np.abs(y_prueba - pred_lstsq).mean()
+    print(f"\nMínimos cuadrados -> w={np.round(params_lstsq[:2], 4)}, b={params_lstsq[2]:.4f} | MAE prueba: {mae_lstsq:.2f}")
     return
 
 
@@ -951,7 +1242,10 @@ def _(mo):
     mo.md(r"""
     **Tu respuesta**
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    X_ent * w multiplica elemento a elemento devolviendo una matriz (160, 2); X_ent @ w hace el producto matricial sumando cada fila para dar el vector de predicciones (160,).
+    Se evalúa en prueba para comprobar si generaliza a datos nuevos y evitar el sobreajuste (overfitting).
+    Sí mejora la referencia: baja el MAE de 30,24 a 23,47 al inicio y a 10,04 tras ajustar los pesos.
+    El límite de los datos simulados es que siguen una fórmula lineal perfecta inventada por nosotros, sin anomalías ni la complejidad de los datos reales.
     """)
     return
 

@@ -84,18 +84,18 @@
     },
     {
       "id": "SFPL",
-      "code_hash": "26ad81412acc781a6711dd6a7bb87227",
+      "code_hash": "19711c00dd86f17ee2b9267c95baf32f",
       "outputs": [],
       "console": []
     },
     {
       "id": "BYtC",
-      "code_hash": "e25a4a573a86fccf9e799ca134bdc814",
+      "code_hash": "8ae7e080b79fba91905a29c3267411fa",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Clasifica cada array como <strong>escalar, vector, matriz o tensor</strong> y di en una\nfrase qu\u00e9 representa en TechShop:</span>\n<table>\n<thead>\n<tr>\n<th>Array</th>\n<th>Tipo</th>\n<th>Qu\u00e9 representa</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>precio_producto</code></td>\n<td>Escalar (0D)</td>\n<td>El precio unitario de un solo producto en TechShop (24,90 \u20ac)</td>\n</tr>\n<tr>\n<td><code>visitas_semana</code></td>\n<td>Vector (1D)</td>\n<td>El n\u00famero de visitas registradas en cuatro periodos o productos.</td>\n</tr>\n<tr>\n<td><code>tabla_producto</code></td>\n<td>Matriz (2D)</td>\n<td>Una tabla de 3 productos (filas) con 2 caracter\u00edsticas cada uno: visitas y valoraci\u00f3n (columnas).</td>\n</tr>\n<tr>\n<td><code>ventas_tensor</code></td>\n<td>Tensor (3D)</td>\n<td>Un cubo de datos con 4 productos, 7 d\u00edas de la semana y 3 medidas distintas por d\u00eda.</td>\n</tr>\n<tr>\n<td><code>columna_vector</code></td>\n<td>Vector (1D)</td>\n<td>Las visitas de los 3 productos extra\u00eddas como una lista plana sin estructura de columna.</td>\n</tr>\n<tr>\n<td><code>columna_matriz</code></td>\n<td>Matriz (2D)</td>\n<td>Las mismas visitas de los 3 productos, pero manteniendo la formas de tabla de 3 filas \u00d7 1 columna.</td>\n</tr>\n<tr>\n<td><code>fila_matriz</code></td>\n<td>Matriz (2D)</td>\n<td>Una tabla de una \u00fanica observaci\u00f3n (1 fila) con 3 caracter\u00edsticas (3 columnas).</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Preguntas.</strong></span>\n<ol>\n<li>Porque un array de NumPy solo puede almacenar un solo tipo de dato (dtype) en todos sus elementos. Como la segunda columna contiene decimales (4.2, 4.8, 2.5), NumPy nos da autom\u00e1ticamente los enteros de las visitas a float64 para que no perdamos los decimales.</li>\n<li>Pasar\u00eda columna_matriz (forma (3, 1)) como X, porque scikit-leanr obliga que las caracter\u00edsticas sean siempre una matriz 2D de forma (n_observaciones, n_caracteristicas), incluso cuando solo hay una caracter\u00edstica. Pasar\u00eda columna_vector (forma (3,1)) como \"y\" porque la variable objetivo debe ser un vector 1D con un valor por cada observaci\u00f3n.</li>\n</ol></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Clasifica cada array como <strong>escalar, vector, matriz o tensor</strong> y di en una\nfrase qu\u00e9 representa en TechShop:</span>\n<table>\n<thead>\n<tr>\n<th>Array</th>\n<th>Tipo</th>\n<th>Qu\u00e9 representa</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>precio_producto</code></td>\n<td>Escalar</td>\n<td>Precio de un producto (24,90 \u20ac).</td>\n</tr>\n<tr>\n<td><code>visitas_semana</code></td>\n<td>Vector</td>\n<td>Visitas en cuatro periodos o productos.</td>\n</tr>\n<tr>\n<td><code>tabla_producto</code></td>\n<td>Matriz</td>\n<td>Tres productos con sus visitas y valoraci\u00f3n.</td>\n</tr>\n<tr>\n<td><code>ventas_tensor</code></td>\n<td>Tensor</td>\n<td>Cuatro productos, siete d\u00edas y tres medidas por d\u00eda.</td>\n</tr>\n<tr>\n<td><code>columna_vector</code></td>\n<td>Vector</td>\n<td>Visitas de tres productos en una lista 1D.</td>\n</tr>\n<tr>\n<td><code>columna_matriz</code></td>\n<td>Matriz</td>\n<td>Visitas de tres productos en formato tabla (3x1).</td>\n</tr>\n<tr>\n<td><code>fila_matriz</code></td>\n<td>Matriz</td>\n<td>Un producto con tres caracter\u00edsticas (1x3).</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><strong>Preguntas.</strong></span>\n<ol>\n<li>Porque un array de NumPy solo admite un tipo de dato; al haber decimales en la valoraci\u00f3n, convierte todo a float64 para no perder precisi\u00f3n.</li>\n<li>Pasar\u00eda columna_matriz como X porque scikit-learn exige una matriz 2D para las caracter\u00edsticas, y columna_vector como y porque el objetivo debe ser un vector 1D.</li>\n</ol></span>"
           }
         }
       ],
@@ -116,18 +116,18 @@
     },
     {
       "id": "Kclp",
-      "code_hash": "4265361ac7b4431531a8776574033845",
+      "code_hash": "6e7631fcbae3cb2d2b3d9832c095385c",
       "outputs": [],
       "console": []
     },
     {
       "id": "emfo",
-      "code_hash": "7d4b3e2819f4fb564310b713dde13158",
+      "code_hash": "e21f40dc0068bab6f5de4de8831bc0f6",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li>Mezcla con texto: Como todos los elementos de un array deben compartir el mismo dtype, NumPy busca el tipo m\u00e1s general capaz de representar todos los valores sin perder informaci\u00f3n. Un n\u00famero puede representarse como texto (\"3\", \"4.5\"), pero un texto gen\u00e9rico no siempre puede convertirse a n\u00famero; por eso todo el array pasa a ser de cadenas (<code>&lt;U32</code>), lo que impide hacer c\u00e1lculos aritm\u00e9ticos directamente sobre \u00e9l.</li>\n<li>Peligro del apartado 3: Un int solo almacena valores entre -128 y 127. Al sumar 50 a [100, 120, 90], el resultado supera 127 y da la vuelta a n\u00fameros negativos ([-106, -86, -116]) de forma silenciosa, sin lanzar ninguna excepci\u00f3n. En producci\u00f3n o en un modelo de ML esto introduce datos corruptos imposibles de detectar si no se comprueba el tipo o el rango.</li>\n<li>Error en np.zeros(3, 4): Lanzar\u00eda un TypeError: Cannot interpret '4' as a data type, porque el primer argumento de np.zeros es la forma (shape) y el segundo es el dtype. Para crear una matriz de 3 \u00d7 4 hay que pasar las dimensiones agrupadas en una tupla: np.zeros((3, 4)).</li>\n</ul></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Mezcla con texto: NumPy exige un \u00fanico dtype para todo el array; como un n\u00famero puede pasarse a texto pero no siempre al rev\u00e9s, convierte todo a cadenas.\nPeligro del apartado 3: int8 solo llega hasta 127 y al superarlo se desborda a n\u00fameros negativos sin dar error, corrompiendo los datos en silencio.\nnp.zeros(3, 4): Da TypeError porque el segundo argumento es el dtype, no las columnas. Se escribe pasando una tupla: np.zeros((3, 4)).</span></span>"
           }
         }
       ],
@@ -148,32 +148,18 @@
     },
     {
       "id": "nWHF",
-      "code_hash": "b64a061bcd864d1ff53dbf5d8e7064bb",
-      "outputs": [
-        {
-          "type": "data",
-          "data": {
-            "text/plain": ""
-          }
-        }
-      ],
-      "console": [
-        {
-          "type": "stream",
-          "name": "stdout",
-          "text": "X_ej3: shape=(8, 3), dtype=float64\ny_ej3: shape=(8,), dtype=int64\nvisitas.shape: (8,)\nX_visitas_reshape.shape: (8, 1)\nX_visitas_newaxis.shape: (8, 1)\nvisitas_fila.shape: (1, 8)\nmatriz_ventas_ok.shape: (8, 14)\nmatriz_ventas_mal.shape: (7, 16)\n\u00bfCoincide la fila 0 con el producto 0?: False\n",
-          "mimetype": "text/plain"
-        }
-      ]
+      "code_hash": "506e135f3d53d68e1c93da5306ea2def",
+      "outputs": [],
+      "console": []
     },
     {
       "id": "iLit",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "3034d2922acc393958f97db72c86ffec",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">scikit-learn dar\u00eda un ValueError avisando de que esperaba un array 2D y recibi\u00f3 uno 1D. Se arregla con visitas.reshape(-1, 1) o visitas[:, np.newaxis].\nEl apartado 4 no da error porque 112 elementos son divisibles entre 7 (forma 7x16), pero est\u00e1 mal porque mezcla d\u00edas y medidas de productos distintos en cada fila.</span></span>"
           }
         }
       ],
@@ -194,18 +180,18 @@
     },
     {
       "id": "ROlb",
-      "code_hash": "e0097f76f5957736d6a6838fa5076998",
+      "code_hash": "9b3aa3ec0eb7180c1e4a2a191d716323",
       "outputs": [],
       "console": []
     },
     {
       "id": "qnkX",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "10ae129920315ff677fbc898ca0abc7e",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">unidades_mensuales[1:4] no incluye la fila 4 porque en Python el l\u00edmite superior del slicing es exclusivo (devuelve filas 1, 2 y 3).\n[:, 1] devuelve un vector 1D de forma (6,) (\u00fatil para y o c\u00e1lculos simples), mientras que [:, [1]] mantiene las 2 dimensiones con forma (6, 1) (necesario para X en scikit-learn o broadcasting).</span></span>"
           }
         }
       ],
@@ -226,18 +212,18 @@
     },
     {
       "id": "Vxnm",
-      "code_hash": "4b269ff71e076bab5ca7ed48e26edfe7",
+      "code_hash": "73bbe2a5264ca5b82127817ceee2d73b",
       "outputs": [],
       "console": []
     },
     {
       "id": "DnEU",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "1918d384e531ebe358a96840036ed5e6",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">NumPy es m\u00e1s r\u00e1pido porque guarda los datos contiguos en memoria y ejecuta los bucles compilados en C en lugar de interpretados en Python.\n== falla por diferencias m\u00ednimas de redondeo en coma flotante al cambiar el orden de las multiplicaciones.\nNo compensa vectorizar con muy pocos datos, cuando cada paso depende secuencialmente del anterior o si genera matrices intermedias que agotan la RAM.</span></span>"
           }
         }
       ],
@@ -258,18 +244,18 @@
     },
     {
       "id": "ecfG",
-      "code_hash": "169af03f19cbb80b98e264cd00ca7fcc",
+      "code_hash": "fd4cc0378553cf5a433a763aedb6d489",
       "outputs": [],
       "console": []
     },
     {
       "id": "Pvdt",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "d00d81d8cb48e171bbd7a0db92282a88",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">and falla con ValueError porque espera un \u00fanico booleano, no un array. Se escribe con &amp; y par\u00e9ntesis: (visitas_cat &gt; 250) &amp; (valoraciones_cat &lt; 3.0).\nSi filtras X pero no y, se rompe la alineaci\u00f3n: tendr\u00e1n distinto n\u00famero de filas o emparejar\u00e1n cada producto con ventas que no son suyas.</span></span>"
           }
         }
       ],
@@ -290,18 +276,18 @@
     },
     {
       "id": "aLJB",
-      "code_hash": "a0d16ff9fee9598b35d11fed3113e247",
+      "code_hash": "7cf710c80eeb7919444002f816bf4434",
       "outputs": [],
       "console": []
     },
     {
       "id": "nHfw",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "1eec7f6b8b038c8e3c9ae91bd44bfa78",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">axis=0 devuelve forma (7,) (colapsa filas) y axis=1 devuelve forma (5,) (hace desaparecer las columnas).\nNo es razonable llamar at\u00edpicos a esos valores de Port\u00e1tiles: son normales en su categor\u00eda y solo destacan por mezclar categor\u00edas de escalas muy distintas; habr\u00eda que calcular el IQR por categor\u00eda (axis=1). Adem\u00e1s, el umbral inferior negativo no tiene sentido porque no existen ventas negativas.\nLa correlaci\u00f3n de 0.96 no implica causalidad: ambas categor\u00edas suben los mismos d\u00edas por un factor externo com\u00fan (el fin de semana).</span></span>"
           }
         }
       ],
@@ -322,18 +308,18 @@
     },
     {
       "id": "AjVT",
-      "code_hash": "07363c4e908372ec6434d4fdc05d66e3",
+      "code_hash": "385386e1bae0cc7caf10d63c9d90bd80",
       "outputs": [],
       "console": []
     },
     {
       "id": "pHFh",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "32d25dbed9d8d2a77d165b9e661464d2",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Con solo 10 datos conviene imputar con la mediana. Eliminar hace perder el 20 % del dataset y puede sesgarlo; imputar inventa datos y reduce la varianza real.\nLa funci\u00f3n del compa\u00f1ero es peligrosa porque modifica el array original en el sitio (sin .copy()), alterando datos fuera de la funci\u00f3n sin avisar.</span></span>"
           }
         }
       ],
@@ -354,18 +340,18 @@
     },
     {
       "id": "aqbW",
-      "code_hash": "75f579df27d4360d38d86f050beb1470",
+      "code_hash": "7b26597b0839c09413ba0ffcfadd3638",
       "outputs": [],
       "console": []
     },
     {
       "id": "TRpd",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "076718727c97d2308183cf24100027f5",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">En (X_prod - medias_prod), X_prod es (12, 3) y medias_prod es (3,). NumPy alinea por la derecha y estira virtualmente las medias 12 veces para restar cada columna.\nSin keepdims falla porque intenta dividir (5, 3) entre (5,) y las \u00faltimas dimensiones (3 y 5) no coinciden.</span>\n<span class=\"paragraph\">Al estandarizar cambia el ganador porque sin hacerlo dominan las columnas con n\u00fameros grandes (visitas y precio) e ignoran la valoraci\u00f3n. El resultado estandarizado (\u00edndice 7) es m\u00e1s razonable porque pesa las tres variables por igual.</span></span>"
           }
         }
       ],
@@ -386,18 +372,32 @@
     },
     {
       "id": "dNNg",
-      "code_hash": "b50502b0e5f57690c82f154c83d8ee42",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "yCnT",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "d56019ab071087d40acfc6b67225b3a4",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "3 primeras filas de X:\n [[433.    4.3]\n [130.    1.5]\n [ 61.    3.5]]\n3 primeros valores de y: [223  73  73]\nReproducibilidad comprobada con \u00e9xito.\nShapes -> X_ent: (160, 2), X_prueba: (40, 2), y_ent: (160,), y_prueba: (40,)\npred_ini.shape: (40,)\nMAE modelo inicial: 23.47 | MAE referencia: 30.24 | Mejora: 22.4%\n\nAjuste manual (evaluado en entrenamiento):\nw                |     b | MAE ent.\n------------------------------------\n[ 0.25 12.  ]    |   0.0 |    23.45\n[ 0.28 14.  ]    |   0.0 |    12.17\n[ 0.3 15. ]      |   0.0 |     9.53\n[ 0.31 14.5 ]    |  -2.0 |     9.56\nMejor combinaci\u00f3n elegida: w=[ 0.3 15. ], b=0.0 -> MAE en prueba: 10.04\n\nX_ent.T.shape: (2, 160)\n(X_ent.T @ X_ent).shape: (2, 2)\n(X_ent * w_ini).shape: (160, 2)\n\nM\u00ednimos cuadrados -> w=[ 0.3045 13.3754], b=4.4551 | MAE prueba: 10.81\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "6564fe045aae56ad2e18c0a0202ba6cc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">X_ent * w multiplica elemento a elemento devolviendo una matriz (160, 2); X_ent @ w hace el producto matricial sumando cada fila para dar el vector de predicciones (160,).\nSe eval\u00faa en prueba para comprobar si generaliza a datos nuevos y evitar el sobreajuste (overfitting).\nS\u00ed mejora la referencia: baja el MAE de 30,24 a 23,47 al inicio y a 10,04 tras ajustar los pesos.\nEl l\u00edmite de los datos simulados es que siguen una f\u00f3rmula lineal perfecta inventada por nosotros, sin anomal\u00edas ni la complejidad de los datos reales.</span></span>"
           }
         }
       ],
