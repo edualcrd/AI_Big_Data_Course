@@ -119,7 +119,7 @@ def _():
     carpeta_temporal = tempfile.TemporaryDirectory()
     carpeta = Path(carpeta_temporal.name)
     print("Carpeta de trabajo lista")
-    return carpeta, logging, shutil, subprocess, sys, textwrap
+    return carpeta, dataclass, Enum, json, logging, shutil, subprocess, sys, textwrap
 
 
 @app.cell(hide_code=True)
@@ -163,25 +163,61 @@ def _(carpeta):
     ruta_prueba_modo = carpeta / "prueba_modo.txt"
 
     # 1. Escribir
-    # Escribe aquí tu código
+    with ruta_ventas.open("w", encoding="utf-8") as archivo_ventas:
+        for linea in lineas_iniciales:
+            archivo_ventas.write(linea + "\n")
 
     # 2. Añadir
-    # Escribe aquí tu código
+    with ruta_ventas.open("a", encoding="utf-8") as archivo_ventas:
+        for linea in lineas_nuevas:
+            archivo_ventas.write(linea + "\n")
 
     # 3. Resumen en una sola pasada
-    # Escribe aquí tu código
+    numero_ventas = 0
+    total = 0.0
+    venta_mas_alta = None
+    codigo_mas_alto = ""
+
+    # Recorrer el archivo línea a línea evita cargar todo el contenido en memoria.
+    with ruta_ventas.open("r", encoding="utf-8") as archivo_ventas:
+        for _linea in archivo_ventas:
+            _codigo, importe_texto = _linea.strip().split(";")
+            importe = float(importe_texto)
+            numero_ventas += 1
+            total += importe
+            if venta_mas_alta is None or importe > venta_mas_alta:
+                venta_mas_alta = importe
+                codigo_mas_alto = _codigo
+
+    print(f"Número de ventas: {numero_ventas}")
+    print(f"Total: {total:.2f} €")
+    print(f"Venta más alta: {codigo_mas_alto} · {venta_mas_alta:.2f} €")
 
     # 4. Diferencia entre "w" y "a"
-    # Escribe aquí tu código
+    with ruta_prueba_modo.open("w", encoding="utf-8") as archivo_prueba:
+        archivo_prueba.write("primera\nsegunda\ntercera\n")
+    print("Tras escribir con w:", ruta_prueba_modo.read_text(encoding="utf-8").strip())
+
+    # "w" vuelve a crear el archivo y elimina el contenido anterior.
+    with ruta_prueba_modo.open("w", encoding="utf-8") as archivo_prueba:
+        archivo_prueba.write("nueva\n")
+    print("Tras volver a escribir con w:", ruta_prueba_modo.read_text(encoding="utf-8").strip())
+
+    # "a" conserva el contenido y escribe al final.
+    with ruta_prueba_modo.open("a", encoding="utf-8") as archivo_prueba:
+        archivo_prueba.write("añadida\n")
+    print("Tras añadir con a:", ruta_prueba_modo.read_text(encoding="utf-8").strip())
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    Abrir un archivo existente con "w" lo trunca: se elimina todo su contenido antes de escribir.
+    with gestiona automáticamente el cierre del archivo, incluso si ocurre una excepción.
+    encoding="utf-8" garantiza una codificación Unicode compatible y evita problemas con acentos y otros caracteres.
     """)
     return
 
@@ -214,7 +250,7 @@ def _(mo):
 
 
 @app.cell
-def _(carpeta):
+def _(carpeta, json):
     # Datos del ejercicio (no los modifiques)
     catalogo_memoria = {
         "TS-0042": {
@@ -235,25 +271,36 @@ def _(carpeta):
     ruta_catalogo = carpeta / "catalogo.json"
 
     # 1. Guardar y mostrar
-    # Escribe aquí tu código
+    with ruta_catalogo.open("w", encoding="utf-8") as archivo_json:
+        json.dump(catalogo_memoria, archivo_json, ensure_ascii=False, indent=2)
+    print(ruta_catalogo.read_text(encoding="utf-8"))
 
     # 2 y 3. Recuperar y comparar
-    # Escribe aquí tu código
+    with ruta_catalogo.open("r", encoding="utf-8") as archivo_json:
+        catalogo_disco = json.load(archivo_json)
+    print("¿Diccionarios iguales?", catalogo_memoria == catalogo_disco)
 
     # 4. Tipos antes y después
-    # Escribe aquí tu código
+    print("Etiquetas en memoria:", type(catalogo_memoria["TS-0042"]["etiquetas"]).__name__)
+    print("Etiquetas en disco:", type(catalogo_disco["TS-0042"]["etiquetas"]).__name__)
+    print("Descuento en memoria:", catalogo_memoria["TS-0042"]["descuento"])
+    print("Descuento en disco:", catalogo_disco["TS-0042"]["descuento"])
 
     # 5. Corregir la comparación
-    # Escribe aquí tu código
+    # Las tuplas se convierten en listas al guardar en JSON.
+    for datos_producto in catalogo_disco.values():
+        datos_producto["etiquetas"] = tuple(datos_producto["etiquetas"])
+    print("¿Iguales después de recuperar tipos?", catalogo_memoria == catalogo_disco)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    JSON cambia tuplas a listas y None a null; también conserva números, textos y booleanos con sus equivalentes.
+    El programa debe validar o reconstruir los tipos propios después de cargar, porque dos estructuras pueden tener los mismos datos pero no ser iguales si cambió su tipo.
     """)
     return
 
@@ -294,30 +341,57 @@ def _(mo):
 
 
 @app.cell
-def _(carpeta):
+def _(carpeta, json):
     # Datos del ejercicio (no los modifiques)
     ruta_pedidos = carpeta / "datos" / "pedidos.json"
     ruta_pedidos.unlink(missing_ok=True)  # cada ejecución de la celda empieza limpia
     pedido_1 = {"codigo": "TS-0042", "cliente": "Ana", "total": 87.92}
     pedido_2 = {"codigo": "TS-0043", "cliente": "Luis", "total": 186.45}
 
-    # 1 y 2. Funciones
-    # Escribe aquí tu código
+    def cargar_pedidos(ruta):
+        """Carga una lista desde JSON o devuelve una lista vacía si no existe."""
+        if not ruta.exists():
+            return []
+        with ruta.open("r", encoding="utf-8") as archivo_pedidos:
+            return json.load(archivo_pedidos)
+
+    def guardar_pedidos(ruta, pedidos):
+        """Guarda una lista de pedidos en JSON."""
+        ruta.parent.mkdir(parents=True, exist_ok=True)
+        with ruta.open("w", encoding="utf-8") as archivo_pedidos:
+            json.dump(pedidos, archivo_pedidos, ensure_ascii=False, indent=2)
 
     # 3 y 4. Dos ejecuciones simuladas
-    # Escribe aquí tu código
+    pedidos_ejecucion_1 = cargar_pedidos(ruta_pedidos)
+    print("Primera carga:", len(pedidos_ejecucion_1), "pedidos")
+    pedidos_ejecucion_1.append(pedido_1)
+    guardar_pedidos(ruta_pedidos, pedidos_ejecucion_1)
+
+    pedidos_ejecucion_2 = cargar_pedidos(ruta_pedidos)
+    print("Segunda carga:", len(pedidos_ejecucion_2), "pedidos")
+    pedidos_ejecucion_2.append(pedido_2)
+    guardar_pedidos(ruta_pedidos, pedidos_ejecucion_2)
+
+    pedidos_finales = cargar_pedidos(ruta_pedidos)
+    assert pedidos_finales == pedidos_ejecucion_2
+    print("Pedidos finales:", pedidos_finales)
 
     # 5. pathlib: listar, renombrar y borrar
-    # Escribe aquí tu código
+    print("Archivos JSON:", [archivo.name for archivo in ruta_pedidos.parent.glob("*.json")])
+    ruta_backup = ruta_pedidos.with_suffix(".bak")
+    ruta_pedidos.rename(ruta_backup)
+    print("¿Existe el original?", ruta_pedidos.exists())
+    ruta_backup.unlink()
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    La primera ejecución debe contemplarse porque el archivo todavía no existe y no se puede asumir que hay datos previos.
+    json.load sobre una ruta inexistente intenta abrirla y lanza FileNotFoundError; por eso se comprueba antes con ruta.exists().
     """)
     return
 
@@ -371,19 +445,56 @@ def _():
     motivos_validos = {"roto", "tarde", "error"}
 
     # 1. Parseo con validación
-    # Escribe aquí tu código
+    def parsear_devolucion(linea):
+        """Convierte una línea de devolución en un diccionario validado."""
+        if linea is None:
+            raise TypeError("La línea no puede ser None")
+
+        campos = linea.split("|")
+        if len(campos) != 4:
+            raise ValueError("Formato inválido: se esperan 4 campos")
+
+        codigo, pedido, unidades_texto, motivo = campos
+        try:
+            unidades = int(unidades_texto)
+        except ValueError as error:
+            raise ValueError("Las unidades deben ser un número entero") from error
+        if unidades < 1:
+            raise ValueError("Las unidades deben ser mayores o iguales que 1")
+        if motivo not in motivos_validos:
+            raise ValueError(f"Motivo no válido: {motivo}")
+
+        return {
+            "codigo": codigo,
+            "pedido": pedido,
+            "unidades": unidades,
+            "motivo": motivo,
+        }
 
     # 2 y 3. Procesar el lote
-    # Escribe aquí tu código
+    aceptadas = []
+    rechazadas = []
+    for _linea in lote_devoluciones:
+        try:
+            aceptadas.append(parsear_devolucion(_linea))
+        except ValueError as error:
+            _codigo = _linea.split("|")[0] if "|" in _linea else "DESCONOCIDO"
+            rechazadas.append((_codigo, str(error)))
+
+    print(f"Aceptadas: {len(aceptadas)}")
+    print(f"Rechazadas: {len(rechazadas)}")
+    for _codigo_rechazo, motivo in rechazadas:
+        print(f"{_codigo_rechazo}: {motivo}")
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    Se captura ValueError porque representa exactamente los errores esperados de validación y conversión.
+    Una línea None provoca AttributeError o TypeError, no ValueError; capturar Exception ocultaría errores de programación y sería demasiado amplio.
     """)
     return
 
@@ -421,9 +532,25 @@ def _(mo):
 
 
 @app.cell
-def _(ConfiguracionInvalidaError, carpeta, leer_configuracion):
-    # Tu excepción y tu función
-    # Escribe aquí tu código
+def _(carpeta, json):
+    class ConfiguracionInvalidaError(Exception):
+        """Indica que la configuración existe pero no es válida."""
+
+    def leer_configuracion(ruta):
+        """Carga la configuración o devuelve los valores por defecto."""
+        try:
+            if not ruta.exists():
+                return {"iva": 0.21, "moneda": "EUR"}
+            try:
+                with ruta.open("r", encoding="utf-8") as archivo_config:
+                    configuracion = json.load(archivo_config)
+                if "iva" not in configuracion:
+                    raise ConfiguracionInvalidaError("Falta la clave obligatoria 'iva'")
+                return configuracion
+            except json.JSONDecodeError as error:
+                raise ConfiguracionInvalidaError("El archivo no contiene JSON válido") from error
+        finally:
+            print("Lectura terminada")
 
     # Código de prueba (no lo modifiques)
     casos_configuracion = {
@@ -449,9 +576,11 @@ def _(ConfiguracionInvalidaError, carpeta, leer_configuracion):
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    La ausencia del archivo es el estado normal que permite usar configuración por defecto.
+    Un JSON corrupto o incompleto impide arrancar con una configuración válida y debe notificarse como error.
+    finally se ejecuta siempre, incluso después de return o una excepción; por eso garantiza el aviso al terminar la lectura.
     """)
     return
 
@@ -506,22 +635,48 @@ def _(carpeta, logging):
     logger_pagos.propagate = False
 
     # 1. Configuración del registro
-    # Escribe aquí tu código
+    manejador_archivo = logging.FileHandler(ruta_log, encoding="utf-8")
+    manejador_archivo.setFormatter(logging.Formatter("%(levelname)s | %(message)s"))
+    logger_pagos.addHandler(manejador_archivo)
+    logger_pagos.setLevel(logging.INFO)
 
     # 2. Procesar pagos
-    # Escribe aquí tu código
+    def procesar_pagos(pagos):
+        """Procesa pagos y registra incidencias según su nivel."""
+        for pedido, importe_texto in pagos:
+            try:
+                importe = float(importe_texto)
+            except (TypeError, ValueError):
+                logger_pagos.exception("Pedido %s: importe no válido (%s)", pedido, importe_texto)
+                continue
+
+            if importe <= 0:
+                logger_pagos.warning("Pedido %s: importe no positivo (%.2f)", pedido, importe)
+            elif importe > 5000:
+                logger_pagos.warning("Pedido %s: importe sospechoso (%.2f)", pedido, importe)
+            else:
+                logger_pagos.info("Pedido %s: importe %.2f", pedido, importe)
 
     # 3. Procesar y contar niveles
-    # Escribe aquí tu código
+    procesar_pagos(pagos_del_dia)
+    for manejador in logger_pagos.handlers:
+        manejador.flush()
+
+    contenido_log = ruta_log.read_text(encoding="utf-8")
+    for nivel in ("INFO", "WARNING", "ERROR"):
+        cantidad = sum(1 for linea in contenido_log.splitlines() if linea.startswith(nivel + " |"))
+        print(f"{nivel}: {cantidad}")
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    logging permite niveles, formatos, destinos y diagnósticos persistentes; print no ofrece esa estructura.
+    logger.exception añade el traceback de la excepción activa, mientras que logger.error solo registra el mensaje.
+    Se ha usado la configuración por defecto usaría WARNING, porque es una recuperación inusual pero válida que conviene avisar.
     """)
     return
 
@@ -602,22 +757,72 @@ def _(carpeta, shutil, subprocess, sys, textwrap):
     laboratorio.mkdir(parents=True)
 
     # 1 y 2. Módulo y programa que lo usa
-    # Escribe aquí tu código
+    crear_archivos({
+        "texto.py": """
+        def contar_palabras(texto):
+            \"\"\"Devuelve cuántas veces aparece cada palabra.\"\"\"
+            frecuencias = {}
+            for palabra in texto.split():
+                frecuencias[palabra] = frecuencias.get(palabra, 0) + 1
+            return frecuencias
+
+        if __name__ == "__main__":
+            print(contar_palabras("la casa es casa"))
+        """,
+        "uso.py": """
+        from texto import contar_palabras
+
+        print(contar_palabras("a b a"))
+        """,
+    })
+    print("texto.py:", ejecutar_python("texto.py"))
+    print("uso.py:", ejecutar_python("uso.py"))
 
     # 3. Paquete con importaciones relativas
-    # Escribe aquí tu código
+    crear_archivos({
+        "conversiones/temperatura.py": """
+        def celsius_a_fahrenheit(celsius):
+            return celsius * 9 / 5 + 32
+        """,
+        "conversiones/longitud.py": """
+        def km_a_millas(kilometros):
+            return kilometros * 0.621371
+        """,
+        "conversiones/__init__.py": """
+        from .temperatura import celsius_a_fahrenheit
+        from .longitud import km_a_millas
+        """,
+        "principal.py": """
+        from conversiones import celsius_a_fahrenheit, km_a_millas
+
+        print(celsius_a_fahrenheit(100))
+        print(round(km_a_millas(10), 2))
+        """,
+        "conversiones/informe.py": """
+        from .temperatura import celsius_a_fahrenheit
+
+        print(celsius_a_fahrenheit(20))
+        """,
+    })
+    print("principal.py:", ejecutar_python("principal.py"))
 
     # 4. Importación relativa: ejecutar a pelo y con -m
-    # Escribe aquí tu código
+    salida_directa = ejecutar_python("conversiones/informe.py")
+    print("Ejecución directa, última línea:")
+    print(salida_directa.splitlines()[-1])
+    salida_modulo = ejecutar_python("-m", "conversiones.informe")
+    print("Ejecución con -m:", salida_modulo)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    uso.py importa la función sin ejecutar la demostración porque esa demostración está protegida por if __name__ == "__main__".
+    Como programa principal, __name__ vale "__main__"; al ser importado vale el nombre del módulo, como "texto".
+    Al ejecutar un archivo dentro de un paquete a pelo, Python no conoce el paquete como módulo padre y no puede resolver una importación relativa.
     """)
     return
 
@@ -665,19 +870,74 @@ def _(mo):
 @app.cell
 def _():
     # Tu clase
-    # Escribe aquí tu código
+    class TarjetaFidelidad:
+        """Representa los puntos acumulados por un titular."""
+        PUNTOS_POR_EURO = 1
+
+        def __init__(self, titular, puntos=0):
+            self.titular = titular
+            self.puntos = puntos
+
+        @property
+        def puntos(self):
+            return self._puntos
+
+        @puntos.setter
+        def puntos(self, valor):
+            if not isinstance(valor, int) or isinstance(valor, bool):
+                raise ValueError("Los puntos deben ser un número entero")
+            if valor < 0:
+                raise ValueError("Los puntos no pueden ser negativos")
+            self._puntos = valor
+
+        def acumular(self, importe):
+            """Añade puntos equivalentes a la parte entera del importe."""
+            if importe <= 0:
+                raise ValueError("El importe debe ser positivo")
+            puntos_nuevos = int(importe * self.PUNTOS_POR_EURO)
+            self.puntos = self.puntos + puntos_nuevos
+
+        def canjear(self, cantidad):
+            """Resta una cantidad de puntos si existe saldo suficiente."""
+            if cantidad > self.puntos:
+                raise ValueError("No hay suficientes puntos para canjear")
+            self.puntos = self.puntos - cantidad
+            return self.puntos
+
+        def resumen(self):
+            return f"{self.titular}: {self.puntos} puntos"
 
     # Comprobaciones
-    # Escribe aquí tu código
+    tarjeta = TarjetaFidelidad("Ana")
+    tarjeta.acumular(45.50)
+    tarjeta.canjear(20)
+    print(tarjeta.resumen())
+
+    try:
+        tarjeta.canjear(100)
+    except ValueError as error:
+        print(error)
+
+    try:
+        TarjetaFidelidad("Ana", puntos=-5)
+    except ValueError as error:
+        print(error)
+
+    try:
+        tarjeta.puntos = -1
+    except ValueError as error:
+        print(error)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    puntos es una propiedad para centralizar y aplicar la validación tanto al crear como al modificar el atributo.
+    self es la referencia a la instancia concreta sobre la que se ejecuta el método.
+    PUNTOS_POR_EURO pertenece a la clase y se comparte; titular pertenece a cada instancia y puede tener un valor distinto.
     """)
     return
 
@@ -718,21 +978,95 @@ def _(mo):
 
 
 @app.cell
-def _():
+def _(dataclass, Enum):
     # Tus clases
-    # Escribe aquí tu código
+    class Prioridad(Enum):
+        BAJA = "baja"
+        MEDIA = "media"
+        ALTA = "alta"
+
+    class EstadoTicket(Enum):
+        ABIERTO = "abierto"
+        EN_CURSO = "en curso"
+        CERRADO = "cerrado"
+
+    @dataclass(frozen=True)
+    class Comentario:
+        autor: str
+        texto: str
+
+        def __post_init__(self):
+            if not self.texto or not self.texto.strip():
+                raise ValueError("El texto del comentario no puede estar vacío")
+
+    class Ticket:
+        """Agrupa comentarios y controla el estado de una incidencia."""
+
+        def __init__(self, codigo, asunto, prioridad=Prioridad.MEDIA):
+            self.codigo = codigo
+            self.asunto = asunto
+            self.prioridad = prioridad
+            self.comentarios = []
+            self.estado = EstadoTicket.ABIERTO
+
+        def comentar(self, comentario):
+            if self.estado == EstadoTicket.CERRADO:
+                raise ValueError("No se puede comentar un ticket cerrado")
+            self.comentarios.append(comentario)
+
+        def avanzar(self):
+            if self.estado == EstadoTicket.CERRADO:
+                raise ValueError("El ticket ya está cerrado")
+            if self.estado == EstadoTicket.ABIERTO:
+                self.estado = EstadoTicket.EN_CURSO
+            elif self.estado == EstadoTicket.EN_CURSO:
+                self.estado = EstadoTicket.CERRADO
+
+        @property
+        def es_urgente(self):
+            return self.prioridad == Prioridad.ALTA and self.estado != EstadoTicket.CERRADO
 
     # Comprobaciones
-    # Escribe aquí tu código
+    ticket = Ticket("TK-001", "Fallo de acceso", Prioridad.ALTA)
+    ticket.comentar(Comentario("Ana", "No puedo iniciar sesión"))
+    print("Estado inicial:", ticket.estado.value, "· urgente:", ticket.es_urgente)
+
+    ticket.avanzar()
+    print("Estado avanzado:", ticket.estado.value, "· urgente:", ticket.es_urgente)
+    ticket.avanzar()
+    print("Estado final:", ticket.estado.value, "· urgente:", ticket.es_urgente)
+
+    try:
+        ticket.avanzar()
+    except ValueError as error:
+        print(error)
+
+    try:
+        ticket.comentar(Comentario("Luis", "Otro comentario"))
+    except ValueError as error:
+        print(error)
+
+    try:
+        Comentario("Ana", "   ")
+    except ValueError as error:
+        print(error)
+
+    comentario_modificable = Comentario("Luis", "Texto válido")
+    try:
+        comentario_modificable.texto = "Cambio"
+    except Exception as error:
+        print(type(error).__name__, "·", error)
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    Los Enum restringen los valores posibles y evitan errores causados por cadenas con faltas o variantes distintas.
+    frozen=True impide modificar comentarios una vez creados y hace más segura su inmutabilidad.
+    Ticket contiene una lista de comentarios; no es un tipo de comentario. La composición expresa correctamente esta relación.
     """)
     return
 
@@ -776,7 +1110,7 @@ def _(mo):
 
 
 @app.cell
-def _(carpeta):
+def _(carpeta, json):
     # Datos del ejercicio (no los modifiques)
     datos_informe = [
         {"codigo": "TS-0042", "cliente": "Ana", "total": 87.92},
@@ -785,20 +1119,74 @@ def _(carpeta):
     ]
     ruta_informe = carpeta / "informe"
 
-    # Tus clases y tu función
-    # Escribe aquí tu código
+    class Exportador:
+        """Interfaz común para todos los formatos de exportación."""
+        extension = ""
+
+        def serializar(self, datos):
+            raise NotImplementedError
+
+        def exportar(self, datos, ruta_base):
+            ruta = ruta_base.with_suffix(self.extension)
+            ruta.write_text(self.serializar(datos), encoding="utf-8")
+            return ruta
+
+    class ExportadorJSON(Exportador):
+        extension = ".json"
+
+        def serializar(self, datos):
+            return json.dumps(datos, ensure_ascii=False, indent=2)
+
+    class ExportadorCSV(Exportador):
+        extension = ".csv"
+
+        def serializar(self, datos):
+            if not datos:
+                return ""
+            claves = list(datos[0].keys())
+            lineas = [";".join(claves)]
+            for registro in datos:
+                lineas.append(";".join(str(registro[clave]) for clave in claves))
+            return "\n".join(lineas)
+
+    class ExportadorTexto(Exportador):
+        extension = ".txt"
+
+        def serializar(self, datos):
+            return "\n".join(
+                f"{registro['codigo']} · {registro['cliente']} · {registro['total']} €"
+                for registro in datos
+            )
+
+    class ExportadorPDF(Exportador):
+        extension = ".pdf"
+
+    def exportar_todo(exportadores, datos, ruta_base):
+        """Exporta con cada exportador disponible sin comprobar tipos concretos."""
+        rutas_creadas = []
+        for exportador in exportadores:
+            try:
+                rutas_creadas.append(exportador.exportar(datos, ruta_base))
+            except NotImplementedError:
+                print(f"Formato no disponible: {exportador.extension}")
+        return rutas_creadas
 
     # Ejecución
-    # Escribe aquí tu código
+    exportadores = [ExportadorJSON(), ExportadorCSV(), ExportadorTexto(), ExportadorPDF()]
+    rutas = exportar_todo(exportadores, datos_informe, ruta_informe)
+    for ruta in rutas:
+        numero_lineas = len(ruta.read_text(encoding="utf-8").splitlines())
+        print(f"{ruta.name}: {numero_lineas} líneas")
     return
 
 
 @app.cell(hide_code=True)
 def _(mo):
     mo.md(r"""
-    **Tu respuesta**
+    Tu respuesta
 
-    *(Escribe aquí tu respuesta. Haz doble clic en esta celda para editarla.)*
+    El polimorfismo está en llamar a exportar y serializar sobre objetos distintos sin comprobar su clase concreta.
+    Para Markdown solo habría que crear una clase ExportadorMarkdown con su extensión y método serializar, e incluirla en la lista.
     """)
     return
 

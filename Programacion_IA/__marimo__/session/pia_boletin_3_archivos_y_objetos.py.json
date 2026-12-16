@@ -8,7 +8,14 @@
     {
       "id": "Hbol",
       "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
-      "outputs": [],
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
@@ -26,8 +33,15 @@
     },
     {
       "id": "vblA",
-      "code_hash": "31b2cbfe720a1e01ee8d08a4313b8891",
-      "outputs": [],
+      "code_hash": "fdc600b708a194c60bd93540e92b6c23",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
       "console": []
     },
     {
@@ -91,18 +105,32 @@
     },
     {
       "id": "SFPL",
-      "code_hash": "7b63219cfbb68c1a043fda90ce988c5f",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "BYtC",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "2ef8c7d6b524d392711e8ccced900875",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "N\u00famero de ventas: 6\nTotal: 724.19 \u20ac\nVenta m\u00e1s alta: TS-0044 \u00b7 312.00 \u20ac\nTras escribir con w: primera\nsegunda\ntercera\nTras volver a escribir con w: nueva\nTras a\u00f1adir con a: nueva\na\u00f1adida\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "50181e52d358f5bf0d1748062e686657",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li>Abrir un archivo existente con <code>\"w\"</code> lo trunca: se elimina todo su contenido antes de escribir.</li>\n<li><code>with</code> gestiona autom\u00e1ticamente el cierre del archivo, incluso si ocurre una excepci\u00f3n.</li>\n<li><code>encoding=\"utf-8\"</code> garantiza una codificaci\u00f3n Unicode compatible y evita problemas con acentos y otros caracteres.</li>\n</ul></span>"
           }
         }
       ],
@@ -123,18 +151,32 @@
     },
     {
       "id": "Kclp",
-      "code_hash": "73e774785fdb7622fffc10a18393d704",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "emfo",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "7dc818fa7f6c6c3549067fcc8f59a4bf",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "{\n  \"TS-0042\": {\n    \"nombre\": \"Teclado mec\u00e1nico\",\n    \"precio\": 43.96,\n    \"etiquetas\": [\n      \"oficina\",\n      \"perif\u00e9rico\"\n    ],\n    \"activo\": true,\n    \"descuento\": null\n  },\n  \"TS-0043\": {\n    \"nombre\": \"Monitor 27\\\"\",\n    \"precio\": 186.45,\n    \"etiquetas\": [\n      \"oficina\"\n    ],\n    \"activo\": false,\n    \"descuento\": 0.1\n  }\n}\n\u00bfDiccionarios iguales? False\nEtiquetas en memoria: tuple\nEtiquetas en disco: list\nDescuento en memoria: None\nDescuento en disco: None\n\u00bfIguales despu\u00e9s de recuperar tipos? True\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "emfo",
+      "code_hash": "79b294068a2e917f70f21fcfaad1deab",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li>JSON cambia tuplas a listas y <code>None</code> a <code>null</code>; tambi\u00e9n conserva n\u00fameros, textos y booleanos con sus equivalentes.</li>\n<li>El programa debe validar o reconstruir los tipos propios despu\u00e9s de cargar, porque dos estructuras pueden tener los mismos datos pero no ser iguales si cambi\u00f3 su tipo.</li>\n</ul></span>"
           }
         }
       ],
@@ -155,18 +197,32 @@
     },
     {
       "id": "nWHF",
-      "code_hash": "510245f8763445531cc160be958a2371",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "iLit",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "07e3a31a7a8c8aca075a9667fca154b5",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Primera carga: 0 pedidos\nSegunda carga: 1 pedidos\nPedidos finales: [{'codigo': 'TS-0042', 'cliente': 'Ana', 'total': 87.92}, {'codigo': 'TS-0043', 'cliente': 'Luis', 'total': 186.45}]\nArchivos JSON: ['pedidos.json']\n\u00bfExiste el original? False\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "iLit",
+      "code_hash": "4bc5a921f2347d9a79706f3d3f3ff17e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li>La primera ejecuci\u00f3n debe contemplarse porque el archivo todav\u00eda no existe y no se puede asumir que hay datos previos.</li>\n<li><code>json.load</code> sobre una ruta inexistente intenta abrirla y lanza <code>FileNotFoundError</code>; por eso se comprueba antes con <code>ruta.exists()</code>.</li>\n</ul></span>"
           }
         }
       ],
@@ -187,18 +243,32 @@
     },
     {
       "id": "ROlb",
-      "code_hash": "529cc5deabf12c75993da2b11b0e7329",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "qnkX",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "a82795317790723b0ff37b848bc959bb",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Aceptadas: 2\nRechazadas: 4\nDEV-002: Las unidades deben ser un n\u00famero entero\nDEV-003: Formato inv\u00e1lido: se esperan 4 campos\nDEV-004: Las unidades deben ser mayores o iguales que 1\nDEV-005: Motivo no v\u00e1lido: no_me_gusta\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "d34b8765d2c91e52f800257a76c9fd1f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li>Se captura <code>ValueError</code> porque representa exactamente los errores esperados de validaci\u00f3n y conversi\u00f3n.</li>\n<li>Una l\u00ednea <code>None</code> provoca <code>AttributeError</code> o <code>TypeError</code>, no <code>ValueError</code>; capturar <code>Exception</code> ocultar\u00eda errores de programaci\u00f3n y ser\u00eda demasiado amplio.</li>\n</ul></span>"
           }
         }
       ],
@@ -219,18 +289,32 @@
     },
     {
       "id": "Vxnm",
-      "code_hash": "267f33a95af85a5c8b3288ca12c44af5",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "DnEU",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "9dfa8f22aa0939878aed936e197921b9",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Lectura terminada\nno_existe.json: OK \u00b7 {'iva': 0.21, 'moneda': 'EUR'}\nLectura terminada\nvalida.json: OK \u00b7 {'iva': 0.1, 'moneda': 'EUR'}\nLectura terminada\ncorrupta.json: ERROR \u00b7 El archivo no contiene JSON v\u00e1lido\nLectura terminada\nsin_iva.json: ERROR \u00b7 Falta la clave obligatoria 'iva'\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "5b71ffa9c7984476fa79da7fca38fc7e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li>La ausencia del archivo es el estado normal que permite usar configuraci\u00f3n por defecto.</li>\n<li>Un JSON corrupto o incompleto impide arrancar con una configuraci\u00f3n v\u00e1lida y debe notificarse como error.</li>\n<li><code>finally</code> se ejecuta siempre, incluso despu\u00e9s de <code>return</code> o una excepci\u00f3n; por eso garantiza el aviso al terminar la lectura.</li>\n</ul></span>"
           }
         }
       ],
@@ -251,18 +335,32 @@
     },
     {
       "id": "ecfG",
-      "code_hash": "c07c241d5088028980b49298b4c8b7dc",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "Pvdt",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "d750241aef20958cf52d7048d8c2db7d",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "INFO: 2\nWARNING: 2\nERROR: 1\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "0d5189204a159dda2478bf5a27234c16",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li><code>logging</code> permite niveles, formatos, destinos y diagn\u00f3sticos persistentes; <code>print</code> no ofrece esa estructura.</li>\n<li><code>logger.exception</code> a\u00f1ade el traceback de la excepci\u00f3n activa, mientras que <code>logger.error</code> solo registra el mensaje.</li>\n<li>\u00abSe ha usado la configuraci\u00f3n por defecto\u00bb usar\u00eda <code>WARNING</code>, porque es una recuperaci\u00f3n inusual pero v\u00e1lida que conviene avisar.</li>\n</ul></span>"
           }
         }
       ],
@@ -283,18 +381,32 @@
     },
     {
       "id": "aLJB",
-      "code_hash": "25b6c270014aaa116464f74bf80d54f7",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "nHfw",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "7fdeef7a1828b9c7a5f27bfdfee5fed6",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "texto.py: {'la': 1, 'casa': 2, 'es': 1}\nuso.py: {'a': 2, 'b': 1}\nprincipal.py: 212.0\n6.21\nEjecuci\u00f3n directa, \u00faltima l\u00ednea:\nImportError: attempted relative import with no known parent package\nEjecuci\u00f3n con -m: 68.0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "84e620e0884078124db88a8a3c8bdd34",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li><code>uso.py</code> importa la funci\u00f3n sin ejecutar la demostraci\u00f3n porque esa demostraci\u00f3n est\u00e1 protegida por <code>if __name__ == \"__main__\"</code>.</li>\n<li>Como programa principal, <code>__name__</code> vale <code>\"__main__\"</code>; al ser importado vale el nombre del m\u00f3dulo, como <code>\"texto\"</code>.</li>\n<li>Al ejecutar un archivo dentro de un paquete \u00aba pelo\u00bb, Python no conoce el paquete como m\u00f3dulo padre y no puede resolver una importaci\u00f3n relativa.</li>\n</ul></span>"
           }
         }
       ],
@@ -315,18 +427,32 @@
     },
     {
       "id": "AjVT",
-      "code_hash": "0d36129f2a1a1121bd88b3fce1b25dc9",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "pHFh",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "9ca10cda69a2c5b92a31db5f70c1cb32",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Ana: 25 puntos\nNo hay suficientes puntos para canjear\nLos puntos no pueden ser negativos\nLos puntos no pueden ser negativos\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "f6cd3f7e6027894e2c59262399d98e08",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li><code>puntos</code> es una propiedad para centralizar y aplicar la validaci\u00f3n tanto al crear como al modificar el atributo.</li>\n<li><code>self</code> es la referencia a la instancia concreta sobre la que se ejecuta el m\u00e9todo.</li>\n<li><code>PUNTOS_POR_EURO</code> pertenece a la clase y se comparte; <code>titular</code> pertenece a cada instancia y puede tener un valor distinto.</li>\n</ul></span>"
           }
         }
       ],
@@ -347,18 +473,32 @@
     },
     {
       "id": "aqbW",
-      "code_hash": "d6b1ba1b66a9d88be042047ddef71a24",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "TRpd",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "564b14e129a4387271671ca71c6152d2",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Estado inicial: abierto \u00b7 urgente: True\nEstado avanzado: en curso \u00b7 urgente: True\nEstado final: cerrado \u00b7 urgente: False\nEl ticket ya est\u00e1 cerrado\nNo se puede comentar un ticket cerrado\nEl texto del comentario no puede estar vac\u00edo\nFrozenInstanceError \u00b7 cannot assign to field 'texto'\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "603a109339a8f5e6fd87fc7063cfbfc7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li>Los <code>Enum</code> restringen los valores posibles y evitan errores causados por cadenas con faltas o variantes distintas.</li>\n<li><code>frozen=True</code> impide modificar comentarios una vez creados y hace m\u00e1s segura su inmutabilidad.</li>\n<li><code>Ticket</code> contiene una lista de comentarios; no es un tipo de comentario. La composici\u00f3n expresa correctamente esta relaci\u00f3n.</li>\n</ul></span>"
           }
         }
       ],
@@ -366,12 +506,12 @@
     },
     {
       "id": "TXez",
-      "code_hash": "0b6811ee5341756d506338aad45fd042",
+      "code_hash": "c60695828458c9d1016a6d3abda1a8be",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-10-exportadores-de-informes-ejercicio-integrador\">Ejercicio 10 \u00b7 Exportadores de informes (ejercicio integrador)</h2>\n<span class=\"paragraph\"><em>Nivel: integrador \u00b7 Cap\u00edtulos 1.10 a 1.13</em></span>\n<span class=\"paragraph\">TechShop necesita exportar el informe del d\u00eda en varios formatos y poder\n<strong>a\u00f1adir formatos nuevos sin tocar el c\u00f3digo que los usa</strong>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Clase base <code>Exportador</code>, con un atributo de clase <code>extension</code> (por defecto\n   <code>\"\"</code>), un m\u00e9todo <code>serializar(self, datos)</code> que <strong>lance\n   <code>NotImplementedError</code></strong> y un m\u00e9todo <code>exportar(self, datos, ruta_base)</code> que\n   calcule la ruta con <code>ruta_base.with_suffix(self.extension)</code>, escriba en ella\n   el texto de <code>serializar(datos)</code> (<code>utf-8</code>) y <strong>devuelva</strong> la ruta.</li>\n<li>Tres subclases que <strong>sobrescriban</strong> <code>extension</code> y <code>serializar</code>:<ul>\n<li><code>ExportadorJSON</code> (<code>.json</code>): <code>json.dumps(datos, ensure_ascii=False, indent=2)</code>;</li>\n<li><code>ExportadorCSV</code> (<code>.csv</code>): primera l\u00ednea con las claves separadas por <code>;</code> y\n una l\u00ednea por registro con los valores separados por <code>;</code>;</li>\n<li><code>ExportadorTexto</code> (<code>.txt</code>): una l\u00ednea por registro con el formato\n <code>c\u00f3digo \u00b7 cliente \u00b7 total \u20ac</code>.</li>\n</ul>\n</li>\n<li>Una subclase <code>ExportadorPDF</code> con <code>extension = \".pdf\"</code> que <strong>no</strong> implemente\n   <code>serializar</code> (es un formato todav\u00eda no disponible).</li>\n<li><code>exportar_todo(exportadores, datos, ruta_base)</code>: recorre los exportadores,\n   llama a <code>exportar</code> <strong>sin usar <code>isinstance</code></strong> y devuelve la lista de rutas\n   creadas. Si un exportador lanza <code>NotImplementedError</code>, muestra\n   <code>Formato no disponible: &lt;extensi\u00f3n&gt;</code> y <strong>sigue</strong> con el siguiente.</li>\n<li>Ejecuta <code>exportar_todo</code> con los cuatro exportadores sobre <code>datos_informe</code> y\n   muestra, de cada archivo creado, su nombre y su n\u00famero de l\u00edneas.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfd\u00f3nde est\u00e1 el polimorfismo en tu soluci\u00f3n? \u00bfQu\u00e9 habr\u00eda que\ncambiar en <code>exportar_todo</code> para a\u00f1adir un exportador a Markdown?</span></span>"
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-10-exportadores-de-informes-ejercicio-integrador\">Ejercicio 10 \u00b7 Exportadores de informes (ejercicio integrador)</h2>\n<span class=\"paragraph\"><em>Nivel: integrador \u00b7 Cap\u00edtulos 1.10 a 1.13</em></span>\n<span class=\"paragraph\">TechShop necesita exportar el informe del d\u00eda en varios formatos y poder\n<strong>a\u00f1adir formatos nuevos sin tocar el c\u00f3digo que los usa</strong>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Clase base <code>Exportador</code>, con un atributo de clase <code>extension</code> (por defecto\n   <code>\"\\\"</code>), un m\u00e9todo <code>serializar(self, datos)</code> que <strong>lance\n   <code>NotImplementedError</code></strong> y un m\u00e9todo <code>exportar(self, datos, ruta_base)</code> que\n   calcule la ruta con <code>ruta_base.with_suffix(self.extension)</code>, escriba en ella\n   el texto de <code>serializar(datos)</code> (<code>utf-8</code>) y <strong>devuelva</strong> la ruta.</li>\n<li>Tres subclases que <strong>sobrescriban</strong> <code>extension</code> y <code>serializar</code>:<ul>\n<li><code>ExportadorJSON</code> (<code>.json</code>): <code>json.dumps(datos, ensure_ascii=False, indent=2)</code>;</li>\n<li><code>ExportadorCSV</code> (<code>.csv</code>): primera l\u00ednea con las claves separadas por <code>;</code> y\n una l\u00ednea por registro con los valores separados por <code>;</code>;</li>\n<li><code>ExportadorTexto</code> (<code>.txt</code>): una l\u00ednea por registro con el formato\n <code>c\u00f3digo \u00b7 cliente \u00b7 total \u20ac</code>.</li>\n</ul>\n</li>\n<li>Una subclase <code>ExportadorPDF</code> con <code>extension = \".pdf\"</code> que <strong>no</strong> implemente\n   <code>serializar</code> (es un formato todav\u00eda no disponible).</li>\n<li><code>exportar_todo(exportadores, datos, ruta_base)</code>: recorre los exportadores,\n   llama a <code>exportar</code> <strong>sin usar <code>isinstance</code></strong> y devuelve la lista de rutas\n   creadas. Si un exportador lanza <code>NotImplementedError</code>, muestra\n   <code>Formato no disponible: &lt;extensi\u00f3n&gt;</code> y <strong>sigue</strong> con el siguiente.</li>\n<li>Ejecuta <code>exportar_todo</code> con los cuatro exportadores sobre <code>datos_informe</code> y\n   muestra, de cada archivo creado, su nombre y su n\u00famero de l\u00edneas.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfd\u00f3nde est\u00e1 el polimorfismo en tu soluci\u00f3n? \u00bfQu\u00e9 habr\u00eda que\ncambiar en <code>exportar_todo</code> para a\u00f1adir un exportador a Markdown?</span></span>"
           }
         }
       ],
@@ -379,18 +519,32 @@
     },
     {
       "id": "dNNg",
-      "code_hash": "55f73072e9751ff52f9db6b6ea06bbef",
-      "outputs": [],
-      "console": []
-    },
-    {
-      "id": "yCnT",
-      "code_hash": "71d4fe889ffc31232f4a51e7e19bfb92",
+      "code_hash": "0aa49a9fea9ddfc81dd7ac8be5b68ff4",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\"><em>(Escribe aqu\u00ed tu respuesta. Haz doble clic en esta celda para editarla.)</em></span></span>"
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "Formato no disponible: .pdf\ninforme.json: 17 l\u00edneas\ninforme.csv: 4 l\u00edneas\ninforme.txt: 3 l\u00edneas\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "152b1c73f62edb8ba9d17ed9bf240db5",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<ul>\n<li>El polimorfismo est\u00e1 en llamar a <code>exportar</code> y <code>serializar</code> sobre objetos distintos sin comprobar su clase concreta.</li>\n<li>Para Markdown solo habr\u00eda que crear una clase <code>ExportadorMarkdown</code> con su extensi\u00f3n y m\u00e9todo <code>serializar</code>, e incluirla en la lista.</li>\n</ul></span>"
           }
         }
       ],
