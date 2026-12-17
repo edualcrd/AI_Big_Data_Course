@@ -1,0 +1,560 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.25.2",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "e34dc7eecce204fd9a0bb536817323d2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"boletin-3-sql-y-bases-de-datos\">Bolet\u00edn 3 \u00b7 SQL y bases de datos</h1>\n<span class=\"paragraph\"><strong>Machine Learning \u00b7 Unidad 1 \u00b7 Cap\u00edtulo 1.6</strong></span>\n<span class=\"paragraph\">Este bolet\u00edn tiene <strong>10 ejercicios</strong> y sigue el orden del cap\u00edtulo. Trabajar\u00e1s\ncon una peque\u00f1a base de datos de una tienda, TechShop, que se crea dentro del\npropio cuaderno: no necesitas descargar ning\u00fan archivo.</span>\n<table>\n<thead>\n<tr>\n<th>Bloque</th>\n<th>Ejercicios</th>\n<th>Tema</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>1 \u00b7 Consultar una tabla</td>\n<td>1 a 3</td>\n<td><code>SELECT</code>, <code>ORDER BY</code>, <code>WHERE</code>, <code>NULL</code></td>\n</tr>\n<tr>\n<td>2 \u00b7 Calcular y resumir</td>\n<td>4 a 6</td>\n<td><code>CASE</code>, fechas, <code>GROUP BY</code>, <code>HAVING</code></td>\n</tr>\n<tr>\n<td>3 \u00b7 Combinar tablas</td>\n<td>7 y 8</td>\n<td><code>JOIN</code>, subconsultas, <code>WITH</code></td>\n</tr>\n<tr>\n<td>4 \u00b7 Modificar datos y usar Python</td>\n<td>9 y 10</td>\n<td><code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code>, par\u00e1metros, Pandas</td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\">La dificultad <strong>sube poco a poco</strong>.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "fdc600b708a194c60bd93540e92b6c23",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "9a78ece22563e8cbf5254de1c5b0c768",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"como-trabajar-con-este-boletin\">C\u00f3mo trabajar con este bolet\u00edn</h2>\n<span class=\"paragraph\">Cada ejercicio tiene tres partes:</span>\n<ol>\n<li>Una celda con el <strong>enunciado</strong>.</li>\n<li>Una celda de <strong>c\u00f3digo</strong>. Escribe tu c\u00f3digo debajo de cada apartado.</li>\n<li>Una celda <strong>\u00abTu respuesta\u00bb</strong>: haz <strong>doble clic</strong> para editarla y escribe tu\n   explicaci\u00f3n.</li>\n</ol>\n<span class=\"paragraph\"><strong>C\u00f3mo lanzar una consulta.</strong> Usa la funci\u00f3n <code>consultar</code>, que ya est\u00e1 escrita:\ndevuelve el resultado como una tabla de Pandas. Mu\u00e9stralo con <code>print()</code>:</span>\n<div class=\"language-python codehilite\"><pre><span></span><code><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">consultar</span><span class=\"p\">(</span><span class=\"s1\">'''</span>\n<span class=\"s1\">    SELECT nombre, categoria</span>\n<span class=\"s1\">    FROM productos</span>\n<span class=\"s1\">'''</span><span class=\"p\">))</span>\n</code></pre></div>\n<span class=\"paragraph\">Escribe la consulta entre <strong>tres comillas</strong>: as\u00ed puede ocupar varias l\u00edneas.\nDentro de la consulta, los textos van entre comillas simples (<code>'Madrid'</code>).</span>\n<span class=\"paragraph\"><strong>C\u00f3mo leer las tablas.</strong></span>\n<ul>\n<li>La primera columna (0, 1, 2\u2026) solo numera las filas del resultado. No es un\n  dato de la base.</li>\n<li>Un valor ausente (<code>NULL</code>) puede verse como <code>NaN</code> o como <code>None</code>.</li>\n<li>Una columna de n\u00fameros con alg\u00fan ausente se muestra con decimales (<code>34.0</code>).</li>\n</ul>\n<span class=\"paragraph\"><strong>Reglas.</strong></span>\n<ul>\n<li>Usa en las columnas los <strong>nombres que pide el enunciado</strong> (con <code>AS</code>).</li>\n<li>Respeta el <strong>orden</strong> que se pide en cada apartado.</li>\n<li>Resuelve cada apartado <strong>con SQL</strong>, salvo que el enunciado diga Pandas. No\n  escribas los resultados a mano.</li>\n<li><strong>Un nombre solo puede crearse en una celda</strong> de marimo. Si necesitas una\n  variable que no pide el enunciado, empieza su nombre por <code>_</code>.</li>\n<li>No modifiques la celda de datos.</li>\n<li>Antes de entregar, comprueba que <strong>no queda ninguna celda con error</strong>.</li>\n</ul>\n<span class=\"paragraph\"><strong>Qu\u00e9 se valora.</strong> Cada ejercicio punt\u00faa sobre 1 punto: resultado correcto,\nconsulta <strong>legible</strong> (una cl\u00e1usula por l\u00ednea) y una <strong>justificaci\u00f3n</strong> breve en\n\u00abTu respuesta\u00bb.</span>\n<span class=\"paragraph\"><strong>Un h\u00e1bito \u00fatil.</strong> Antes de ejecutar, <strong>predice cu\u00e1ntas filas</strong> saldr\u00e1n.</span>\n<span class=\"paragraph\"><strong>Entrega.</strong> Guarda el archivo y s\u00fabelo a la tarea de Moodle. Los apartados\nmarcados <em>Ampliaci\u00f3n (opcional)</em> no son obligatorios.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "41bec328459d2e640f5fbfef1317398f",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"la-base-de-datos\">La base de datos</h2>\n<span class=\"paragraph\">La celda siguiente crea la base de TechShop <strong>en memoria</strong>. <strong>No la\nmodifiques.</strong></span>\n<table>\n<thead>\n<tr>\n<th>Tabla</th>\n<th>Columnas</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td><code>productos</code> (7 filas)</td>\n<td><code>id_producto</code>, <code>nombre</code>, <code>categoria</code>, <code>margen</code> (fracci\u00f3n del precio que es beneficio)</td>\n</tr>\n<tr>\n<td><code>pedidos</code> (16 filas)</td>\n<td><code>id_pedido</code>, <code>fecha</code>, <code>ciudad</code>, <code>canal</code>, <code>id_producto</code>, <code>cantidad</code>, <code>precio_unitario</code>, <code>total</code>, <code>edad_cliente</code></td>\n</tr>\n<tr>\n<td><code>resenas</code> (10 filas)</td>\n<td><code>id_resena</code>, <code>id_producto</code>, <code>puntuacion</code>, <code>comentario</code></td>\n</tr>\n</tbody>\n</table>\n<span class=\"paragraph\"><code>id_producto</code> relaciona las tres tablas. <code>edad_cliente</code>, <code>puntuacion</code> y\n<code>comentario</code> tienen valores <strong>ausentes</strong> (<code>NULL</code>).</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "e918f14f9ea28917fee3ce6a6d1bb50d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "c851d9dfa8662216bd995778c72c8d1b",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-1-consultar-una-tabla\">Bloque 1 \u00b7 Consultar una tabla</h1>\n<h2 id=\"ejercicio-1-elegir-ordenar-y-limitar\">Ejercicio 1 \u00b7 Elegir, ordenar y limitar</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.6 \u00b7 secciones 3.1 y 3.2</em></span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Muestra <strong>todas</strong> las columnas de <code>productos</code>.</li>\n<li>Muestra <code>id_pedido</code>, <code>ciudad</code> y <code>total</code> de los <strong>5 primeros</strong> pedidos,\n   ordenados por <code>id_pedido</code>.</li>\n<li>Muestra <code>id_pedido</code> y <code>total</code> de los <strong>3 pedidos de mayor importe</strong>, de\n   mayor a menor.</li>\n<li>Muestra <code>ciudad</code>, <code>id_pedido</code> y <code>total</code> de todos los pedidos, ordenados por\n   <code>ciudad</code> (de la A a la Z), dentro de cada ciudad por <code>total</code> de mayor a\n   menor y, si hay empate, por <code>id_pedido</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 un <code>LIMIT</code> sin <code>ORDER BY</code> no sirve para saber\ncu\u00e1les son los pedidos mayores?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "11dad17eb4cc9d52387a4ce0ceeae0ee",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  id_pedido       fecha   ciudad   canal id_producto  cantidad  precio_unitario  total  edad_cliente\n0     P-001  2026-01-05   Madrid  online       PR-01         1             45.0   45.0          34.0\n1     P-002  2026-01-12  Sevilla  tienda       PR-02         1            180.0  180.0          52.0\n2     P-003  2026-01-20   Madrid  online       PR-03         3             20.0   60.0           NaN\n  id_producto       nombre    categoria  margen\n0       PR-01      Teclado  Perif\u00e9ricos    0.20\n1       PR-02      Monitor    Pantallas    0.30\n2       PR-03        Rat\u00f3n  Perif\u00e9ricos    0.40\n3       PR-04       Webcam       Imagen    0.25\n4       PR-05  Auriculares        Audio    0.35\n5       PR-06      Hub USB  Perif\u00e9ricos    0.45\n6       PR-07  Alfombrilla  Perif\u00e9ricos    0.50\n  id_pedido    ciudad  total\n0     P-001    Madrid   45.0\n1     P-002   Sevilla  180.0\n2     P-003    Madrid   60.0\n3     P-004  Valencia  120.0\n4     P-005    Madrid   75.0\n  id_pedido  total\n0     P-007  360.0\n1     P-002  180.0\n2     P-011  170.0\n      ciudad id_pedido  total\n0     Madrid     P-007  360.0\n1     Madrid     P-013  135.0\n2     Madrid     P-005   75.0\n3     Madrid     P-003   60.0\n4     Madrid     P-012   60.0\n..       ...       ...    ...\n11  Valencia     P-011  170.0\n12  Valencia     P-004  120.0\n13  Valencia     P-016  100.0\n14  Valencia     P-010   75.0\n15  Valencia     P-008   60.0\n\n[16 rows x 3 columns]\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "3946e70b14e33c4a274422052489cf34",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">LIMIT sin ORDER BY no garantiza qu\u00e9 filas ser\u00e1n las mayores: la base puede devolver las filas en otro orden y LIMIT se limita a las primeras que encuentre. Hace falta ORDER BY total DESC y despu\u00e9s LIMIT.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "64fa0a0b1ff6d1fb2206e93d5d68310d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-2-filtrar-con-where\">Ejercicio 2 \u00b7 Filtrar con <code>WHERE</code></h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.6 \u00b7 secciones 3.2 y 3.3</em></span>\n<span class=\"paragraph\"><strong>Se pide</strong> (ordena por <code>id_pedido</code> las tablas de pedidos):</span>\n<ol>\n<li><code>id_pedido</code> y <code>total</code> de los pedidos <strong>online</strong> de <strong>Madrid</strong>.</li>\n<li><code>id_pedido</code>, <code>ciudad</code> y <code>total</code> de los pedidos de <strong>Sevilla o Valencia</strong>\n   con un total <strong>entre 60 y 150</strong> (ambos incluidos). Usa <code>IN</code> y <code>BETWEEN</code>.</li>\n<li><code>nombre</code> de los productos que <strong>empiezan por A</strong> (con <code>LIKE</code>), ordenados por\n   nombre.</li>\n<li>Las <strong>ciudades distintas</strong> que hay en <code>pedidos</code>, de la A a la Z.</li>\n<li>Cuenta, con <code>COUNT(*) AS pedidos</code>, los pedidos <strong>de tienda</strong> que son de\n   <strong>Madrid o de Sevilla</strong>. Escribe las condiciones <strong>en este orden</strong>: ciudad\n   Madrid, <code>OR</code> ciudad Sevilla, <code>AND</code> canal tienda. Hazlo <strong>con par\u00e9ntesis</strong>\n   alrededor de las dos ciudades y despu\u00e9s <strong>sin ellos</strong>, y compara.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 cambian los dos resultados del apartado 5?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "440f69f0ca3d573e0d2ba5dcab796d30",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  id_pedido       fecha   ciudad   canal id_producto  cantidad  precio_unitario  total  edad_cliente\n0     P-001  2026-01-05   Madrid  online       PR-01         1             45.0   45.0          34.0\n1     P-002  2026-01-12  Sevilla  tienda       PR-02         1            180.0  180.0          52.0\n2     P-003  2026-01-20   Madrid  online       PR-03         3             20.0   60.0           NaN\n  id_pedido  total\n0     P-001   45.0\n1     P-003   60.0\n2     P-007  360.0\n3     P-012   60.0\n  id_pedido    ciudad  total\n0     P-004  Valencia  120.0\n1     P-006   Sevilla   90.0\n2     P-008  Valencia   60.0\n3     P-010  Valencia   75.0\n4     P-015   Sevilla  150.0\n5     P-016  Valencia  100.0\n        nombre\n0  Alfombrilla\n1  Auriculares\n     ciudad\n0    Madrid\n1   Sevilla\n2  Valencia\n   pedidos\n0        4\n   pedidos\n0        8\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "emfo",
+      "code_hash": "b2220eeb4d077e24734079fc17f61e72",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Los par\u00e9ntesis hacen que se aplique canal = 'tienda' a Madrid y Sevilla. Sin par\u00e9ntesis prevalece AND sobre OR: la condici\u00f3n equivale a ciudad = 'Madrid' OR (ciudad = 'Sevilla' AND canal = 'tienda'), as\u00ed que tambi\u00e9n cuenta pedidos online de Madrid.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "a365a1c68c436be911bbdf5c2ecb8b78",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-3-valores-ausentes-null\">Ejercicio 3 \u00b7 Valores ausentes (<code>NULL</code>)</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.6 \u00b7 secci\u00f3n 4</em></span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>En una sola consulta: n\u00famero de pedidos (<code>filas</code>), n\u00famero de pedidos con\n   edad (<code>con_edad</code>) y edad media con 2 decimales (<code>edad_media</code>).</li>\n<li>Cuenta los pedidos sin edad escribiendo <code>edad_cliente = NULL</code> y despu\u00e9s\n   <code>edad_cliente IS NULL</code>. Llama <code>pedidos</code> al recuento.</li>\n<li>Muestra <code>id_resena</code>, <code>puntuacion</code> y <code>comentario</code> de las rese\u00f1as a las que\n   les falta la puntuaci\u00f3n <strong>o</strong> el comentario, ordenadas por <code>id_resena</code>. En\n   lugar de un comentario ausente debe verse <code>'sin comentario'</code>.</li>\n<li>Calcula sobre <code>resenas</code>, en una sola consulta: <code>AVG(puntuacion)</code> como\n   <code>media_avg</code> y <code>SUM(puntuacion) * 1.0 / COUNT(*)</code> como <code>media_filas</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: explica el resultado del apartado 2 y di cu\u00e1l de las dos\nmedias del apartado 4 es la correcta y por qu\u00e9.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "4225c4eee4a9885bcd8ac99c3ad86ddf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  id_resena id_producto  puntuacion    comentario\n0      R-01       PR-01           5    Muy c\u00f3modo\n1      R-02       PR-01           4           NaN\n2      R-03       PR-02           4  Buena imagen\n   filas  con_edad  edad_media\n0     16        13       35.85\n   pedidos\n0        0\n   pedidos\n0        3\n  id_resena  puntuacion      comentario\n0      R-02         4.0  sin comentario\n1      R-05         3.0  sin comentario\n2      R-07         NaN     Lleg\u00f3 tarde\n3      R-08         NaN  sin comentario\n   media_avg  media_filas\n0       3.75          3.0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "iLit",
+      "code_hash": "50d5ec34f34bde7a99c4d2ebfffe9069",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">En el apartado 2, edad_cliente = NULL no encuentra ninguna fila porque el comparador = no puede usar valores NULL. Hay que usar IS NULL. La media correcta es media_avg, porque AVG ignora los NULL; dividir SUM(puntuacion) entre COUNT(*) incluye las 10 filas y trata los dos NULL como cero.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "1a2c22a4f39c5d9292887e81490707ec",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-2-calcular-y-resumir\">Bloque 2 \u00b7 Calcular y resumir</h1>\n<h2 id=\"ejercicio-4-columnas-calculadas-case-y-fechas\">Ejercicio 4 \u00b7 Columnas calculadas, <code>CASE</code> y fechas</h2>\n<span class=\"paragraph\"><em>Nivel: b\u00e1sico \u00b7 Cap\u00edtulo 1.6 \u00b7 secci\u00f3n 5</em></span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li><code>id_pedido</code>, <code>total</code> y el total con un 21 % de IVA, con 2 decimales\n   (<code>total_iva</code>), de los <strong>3 pedidos de mayor importe</strong>, de mayor a menor.</li>\n<li><code>id_pedido</code>, <code>total</code> y una columna <code>tramo</code>, ordenado por <code>id_pedido</code>:\n   <code>'peque\u00f1o'</code> si el total es <strong>menor que 60</strong>; <code>'mediano'</code> si es <strong>60 o m\u00e1s y\n   menor que 150</strong>; <code>'grande'</code> si es <strong>150 o m\u00e1s</strong>.</li>\n<li><code>id_pedido</code>, <code>fecha</code> y <code>mes</code> (con <code>strftime</code>) de los pedidos de <strong>marzo</strong>,\n   ordenados por <code>id_pedido</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfen qu\u00e9 tramo cae un pedido de 60 \u20ac? \u00bfY uno de 150 \u20ac? \u00bfPor\nqu\u00e9 en el <code>CASE</code> importa el orden de las condiciones?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "456df6bd876f5c86f77ffa6a13012467",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  id_pedido       fecha   ciudad   canal id_producto  cantidad  precio_unitario  total  edad_cliente\n0     P-001  2026-01-05   Madrid  online       PR-01         1             45.0   45.0          34.0\n1     P-002  2026-01-12  Sevilla  tienda       PR-02         1            180.0  180.0          52.0\n2     P-003  2026-01-20   Madrid  online       PR-03         3             20.0   60.0           NaN\n  id_pedido  total  total_iva\n0     P-007  360.0      435.6\n1     P-002  180.0      217.8\n2     P-011  170.0      205.7\n   id_pedido  total    tramo\n0      P-001   45.0  peque\u00f1o\n1      P-002  180.0   grande\n2      P-003   60.0  mediano\n3      P-004  120.0  mediano\n4      P-005   75.0  mediano\n..       ...    ...      ...\n11     P-012   60.0  mediano\n12     P-013  135.0  mediano\n13     P-014   30.0  peque\u00f1o\n14     P-015  150.0   grande\n15     P-016  100.0  mediano\n\n[16 rows x 3 columns]\n  id_pedido       fecha mes\n0     P-008  2026-03-03  03\n1     P-009  2026-03-11  03\n2     P-010  2026-03-18  03\n3     P-011  2026-03-26  03\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "0f38f50c24ab36c47bff0f244f4f4c86",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Un pedido de 60 \u20ac cae en mediano y uno de 150 \u20ac cae en grande. CASE se eval\u00faa por orden y termina en la primera condici\u00f3n verdadera, por eso peque\u00f1o debe estar antes de mediano y mediano antes de grande.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "724d04c0ff245cab7182269d0a21b94a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-5-agregar-y-agrupar\">Ejercicio 5 \u00b7 Agregar y agrupar</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.6 \u00b7 secci\u00f3n 6</em></span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>De todos los pedidos: <code>pedidos</code> (cu\u00e1ntos), <code>ingresos</code> (suma de <code>total</code>),\n   <code>ticket_medio</code> (media, con 2 decimales) y <code>maximo</code>.</li>\n<li>Por <strong>ciudad</strong>: <code>ciudad</code>, <code>pedidos</code> e <code>ingresos</code>, de m\u00e1s a menos ingresos.</li>\n<li>Por <strong>producto</strong>: <code>id_producto</code>, <code>unidades</code> (suma de <code>cantidad</code>) e\n   <code>ingresos</code>, de m\u00e1s a menos ingresos.</li>\n<li>Por <strong>ciudad y canal</strong>: <code>ciudad</code>, <code>canal</code>, <code>pedidos</code> e <code>ingresos</code>, ordenado\n   por ciudad y canal.</li>\n<li>Por <strong>mes</strong>: <code>mes</code>, <code>pedidos</code> e <code>ingresos</code>, ordenado por mes.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfqu\u00e9 ciudad ingresa m\u00e1s? \u00bfPor qu\u00e9 no ser\u00eda correcto a\u00f1adir\n<code>canal</code> al <code>SELECT</code> del apartado 2 sin a\u00f1adirlo al <code>GROUP BY</code>?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "bc355f99679d6218dffb4ae7847eb1e1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  id_pedido       fecha   ciudad   canal id_producto  cantidad  precio_unitario  total  edad_cliente\n0     P-001  2026-01-05   Madrid  online       PR-01         1             45.0   45.0          34.0\n1     P-002  2026-01-12  Sevilla  tienda       PR-02         1            180.0  180.0          52.0\n2     P-003  2026-01-20   Madrid  online       PR-03         3             20.0   60.0           NaN\n   pedidos  ingresos  ticket_medio  maximo\n0       16    1750.0        109.38   360.0\n     ciudad  pedidos  ingresos\n0    Madrid        6     735.0\n1  Valencia        5     525.0\n2   Sevilla        5     490.0\n  id_producto  unidades  ingresos\n0       PR-02         4     710.0\n1       PR-05         4     300.0\n2       PR-01         6     270.0\n3       PR-03        10     200.0\n4       PR-04         3     180.0\n5       PR-06         6      90.0\n     ciudad   canal  pedidos  ingresos\n0    Madrid  online        4     525.0\n1    Madrid  tienda        2     210.0\n2   Sevilla  online        3     270.0\n3   Sevilla  tienda        2     220.0\n4  Valencia  online        3     295.0\n5  Valencia  tienda        2     230.0\n  mes  pedidos  ingresos\n0  01        3     285.0\n1  02        4     645.0\n2  03        4     345.0\n3  04        4     375.0\n4  05        1     100.0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "cee2ef092349b5f5922d5b0e23d6d1b0",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Madrid ingresa m\u00e1s. El canal no se puede mostrar al agrupar solo por ciudad sin incluirlo en GROUP BY, porque una fila de grupo de ciudad tendr\u00eda varios canales y SQL no podr\u00eda decidir qu\u00e9 canal \u00fanico mostrar.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "20c3b3f3761f8dd0b82ef8e259efdde9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-6-filtrar-grupos-con-having\">Ejercicio 6 \u00b7 Filtrar grupos con <code>HAVING</code></h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.6 \u00b7 secci\u00f3n 6.1</em></span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li><code>ciudad</code> e <code>ingresos</code> de las ciudades que ingresan <strong>m\u00e1s de 500 \u20ac</strong>, de m\u00e1s\n   a menos.</li>\n<li><code>id_producto</code> y <code>pedidos</code> de los productos con <strong>3 pedidos o m\u00e1s</strong>,\n   ordenado por <code>id_producto</code>.</li>\n<li>Contando <strong>solo los pedidos online</strong>: <code>ciudad</code> e <code>ingresos</code> de las ciudades\n   que ingresan <strong>m\u00e1s de 280 \u20ac</strong> por ese canal, de m\u00e1s a menos.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: en el apartado 3, \u00bfqu\u00e9 condici\u00f3n va en <code>WHERE</code> y cu\u00e1l en\n<code>HAVING</code>? \u00bfPor qu\u00e9 no se puede escribir <code>WHERE SUM(total) &gt; 280</code>?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "d96b3620aff5c34c4808079c8de0bbff",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  id_pedido       fecha   ciudad   canal id_producto  cantidad  precio_unitario  total  edad_cliente\n0     P-001  2026-01-05   Madrid  online       PR-01         1             45.0   45.0          34.0\n1     P-002  2026-01-12  Sevilla  tienda       PR-02         1            180.0  180.0          52.0\n2     P-003  2026-01-20   Madrid  online       PR-03         3             20.0   60.0           NaN\n     ciudad  ingresos\n0    Madrid     735.0\n1  Valencia     525.0\n  id_producto  pedidos\n0       PR-01        3\n1       PR-02        3\n2       PR-03        3\n3       PR-05        3\n     ciudad  ingresos\n0    Madrid     525.0\n1  Valencia     295.0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "eed6c50bc484359a78018dbd52de0566",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">WHERE canal = 'online' filtra las filas antes de agrupar y HAVING SUM(total) &gt; 280 filtra los grupos ya agregados. WHERE no puede usar SUM(total) porque SUM se calcula despu\u00e9s de formar los grupos.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "542692633cfb2f249ea66d0ec21f7883",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-3-combinar-tablas\">Bloque 3 \u00b7 Combinar tablas</h1>\n<h2 id=\"ejercicio-7-join-y-left-join\">Ejercicio 7 \u00b7 <code>JOIN</code> y <code>LEFT JOIN</code></h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.6 \u00b7 secciones 7.1 y 7.3</em></span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Une <code>pedidos</code> con <code>productos</code> y muestra <code>id_pedido</code>, <code>nombre</code>, <code>categoria</code>\n   y <code>total</code> de los <strong>5 primeros</strong> pedidos (por <code>id_pedido</code>).</li>\n<li>Cuenta las filas de esa uni\u00f3n completa (<code>filas</code>) y comp\u00e1ralas con las de\n   <code>pedidos</code>.</li>\n<li><strong>Beneficio</strong> de cada producto <strong>que tiene ventas</strong> (usa <code>JOIN</code>): <code>nombre</code> y\n   <code>beneficio</code> (suma de <code>total * margen</code>, con 2 decimales), de m\u00e1s a menos.</li>\n<li>Con un <code>LEFT JOIN</code> desde <code>productos</code>: <code>nombre</code>, <code>pedidos</code> (cu\u00e1ntos) e\n   <code>ingresos</code> (0 si no tiene ventas) de <strong>los 7 productos</strong>, ordenado por\n   <code>pedidos</code> de m\u00e1s a menos y, si hay empate, por <code>nombre</code>.</li>\n<li><code>nombre</code> de los productos <strong>sin ninguna rese\u00f1a</strong>, ordenado por <code>nombre</code>.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: en el apartado 4, \u00bfqu\u00e9 diferencia habr\u00eda entre <code>COUNT(*)</code>\ny <code>COUNT(p.id_pedido)</code> para la alfombrilla? \u00bfQu\u00e9 pasar\u00eda con ella con un\n<code>JOIN</code> normal?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "1f5ca2b8e96cf8dbd68bd51e6e47f31a",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  id_producto   nombre    categoria  margen\n0       PR-01  Teclado  Perif\u00e9ricos     0.2\n1       PR-02  Monitor    Pantallas     0.3\n2       PR-03    Rat\u00f3n  Perif\u00e9ricos     0.4\n  id_pedido       nombre    categoria  total\n0     P-001      Teclado  Perif\u00e9ricos   45.0\n1     P-002      Monitor    Pantallas  180.0\n2     P-003        Rat\u00f3n  Perif\u00e9ricos   60.0\n3     P-004       Webcam       Imagen  120.0\n4     P-005  Auriculares        Audio   75.0\n   filas\n0     16\n        nombre  beneficio\n0      Monitor      213.0\n1  Auriculares      105.0\n2        Rat\u00f3n       80.0\n3      Teclado       54.0\n4       Webcam       45.0\n5      Hub USB       40.5\n        nombre  pedidos  ingresos\n0  Auriculares        3     300.0\n1      Monitor        3     710.0\n2        Rat\u00f3n        3     200.0\n3      Teclado        3     270.0\n4      Hub USB        2      90.0\n5       Webcam        2     180.0\n6  Alfombrilla        0       0.0\n        nombre\n0  Alfombrilla\n1      Hub USB\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "e94b382b13bd7bc31dd1f90a53117661",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">En un LEFT JOIN, COUNT(*) cuenta la fila ficticia que SQL crea para la alfombrilla y dar\u00eda 1, mientras COUNT(p.id_pedido) cuenta solo pedidos reales y da 0. Con un JOIN normal, la alfombrilla desaparece porque no tiene coincidencias en pedidos.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "d2636081610b8ef57cf701500bb0d4cf",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-8-subconsultas-y-with\">Ejercicio 8 \u00b7 Subconsultas y <code>WITH</code></h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.6 \u00b7 secciones 8.1 y 8.2</em></span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li><code>id_pedido</code> y <code>total</code> de los pedidos cuyo total <strong>supera la media</strong>, de\n   mayor a menor. La media se calcula con una subconsulta.</li>\n<li>Une directamente <code>pedidos</code> con <code>resenas</code> por <code>id_producto</code> y muestra\n   <code>filas</code> (cu\u00e1ntas) y <code>total_sumado</code> (suma de <code>total</code>).</li>\n<li>Calcula bien el resumen por producto con <strong>dos consultas <code>WITH</code></strong>: una que\n   resuma los pedidos (<code>pedidos</code>, <code>ingresos</code>) y otra las rese\u00f1as (<code>n_resenas</code>,\n   <code>puntuacion_media</code> con 2 decimales). \u00danelas con <code>productos</code> y muestra\n   <code>nombre</code> y esas cuatro columnas, solo para los productos <strong>que tienen\n   pedidos y rese\u00f1as</strong>, de m\u00e1s a menos ingresos.</li>\n<li><em>Ampliaci\u00f3n (opcional).</em> Con <code>ROW_NUMBER</code>, muestra el pedido de mayor total\n   de <strong>cada ciudad</strong> (<code>ciudad</code>, <code>id_pedido</code>, <code>total</code>).</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 el apartado 2 da un total mucho mayor que los\ningresos reales? \u00bfPor qu\u00e9 aparece vac\u00eda una puntuaci\u00f3n media?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "ce67b7fea5d0d454e44ca7b331c56a16",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "  id_resena id_producto  puntuacion    comentario\n0      R-01       PR-01           5    Muy c\u00f3modo\n1      R-02       PR-01           4           NaN\n2      R-03       PR-02           4  Buena imagen\n  id_pedido  total\n0     P-007  360.0\n1     P-002  180.0\n2     P-011  170.0\n3     P-015  150.0\n4     P-013  135.0\n5     P-004  120.0\n   filas  total_sumado\n0     29        3850.0\n        nombre  pedidos  ingresos  n_resenas  puntuacion_media\n0      Monitor        3     710.0          3               4.0\n1  Auriculares        3     300.0          2               3.0\n2      Teclado        3     270.0          2               4.5\n3        Rat\u00f3n        3     200.0          2               3.0\n4       Webcam        2     180.0          1               NaN\n     ciudad id_pedido  total\n0    Madrid     P-007  360.0\n1   Sevilla     P-002  180.0\n2  Valencia     P-011  170.0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "9a5bbf4c02a1f218985d717d67d49cc7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">El apartado 2 une cada pedido con todas las rese\u00f1as de su producto, multiplicando filas y sumando varias veces el total de cada pedido. Por eso el total es mucho mayor. Aparece vac\u00eda una puntuaci\u00f3n media cuando un producto solo tiene puntuaciones NULL, porque AVG las ignora y no quedan valores para calcular.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "8a38e0e103cb3a6dadaa435e06f63761",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h1 id=\"bloque-4-modificar-datos-y-usar-python\">Bloque 4 \u00b7 Modificar datos y usar Python</h1>\n<h2 id=\"ejercicio-9-modificar-y-deshacer\">Ejercicio 9 \u00b7 Modificar y deshacer</h2>\n<span class=\"paragraph\"><em>Nivel: medio \u00b7 Cap\u00edtulo 1.6 \u00b7 secciones 9 y 10.3</em></span>\n<span class=\"paragraph\">La celda crea <code>con_ej9</code>, una <strong>copia</strong> de la base. Haz aqu\u00ed todos los cambios,\nas\u00ed no estropeas la original. Para modificar usa <code>con_ej9.execute(...)</code> y para\nconsultar, <code>consultar(\"...\", conexion=con_ej9)</code>.</span>\n<span class=\"paragraph\"><strong>Se pide</strong>, en este orden:</span>\n<ol>\n<li>Inserta el pedido <code>P-017</code>: fecha <code>2026-05-12</code>, Madrid, tienda, producto\n   <code>PR-07</code>, 2 unidades a 12 \u20ac, total 24, <strong>sin edad</strong>. Muestra esa fila.</li>\n<li>Cambia el canal del pedido <code>P-005</code> a <code>online</code> y muestra cu\u00e1ntas filas se han\n   modificado (<code>rowcount</code>).</li>\n<li>Confirma los dos cambios con <code>commit()</code>.</li>\n<li>Borra los pedidos con total <strong>menor que 50</strong>. Muestra cu\u00e1ntas filas se han\n   borrado y cu\u00e1ntas quedan.</li>\n<li>Deshaz el borrado con <code>rollback()</code> y muestra cu\u00e1ntas filas hay ahora.</li>\n<li>Intenta insertar un pedido con <code>cantidad</code> 0 y otro del producto <code>PR-99</code>,\n   cada uno dentro de un <code>try \u2026 except sqlite3.IntegrityError</code>. Muestra los\n   mensajes de error.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 el <code>rollback()</code> no ha borrado el pedido <code>P-017</code>?\n\u00bfQu\u00e9 ocurre con un <code>DELETE</code> sin <code>WHERE</code>?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "1127d43c0a739a7b77c0b8935c5291b4",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "   filas\n0     16\n  id_pedido       fecha  ciudad   canal id_producto  cantidad  precio_unitario  total edad_cliente\n0     P-017  2026-05-12  Madrid  tienda       PR-07         2             12.0   24.0         None\nFilas modificadas: 1\nFilas borradas: 4\n   quedan\n0      13\n   filas\n0     17\nError cantidad cero: CHECK constraint failed: cantidad > 0\nError producto inexistente: FOREIGN KEY constraint failed\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "f002ab2a0f7d6f5fe60f666a0c633632",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">Rollback deshace solo las operaciones desde el \u00faltimo commit; P-017 se hab\u00eda insertado antes de commit(), as\u00ed que el commit lo hizo permanente. Un DELETE sin WHERE elimina todas las filas de la tabla.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "38adef13911ebee2a4bb9fe5838b1ddb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"ejercicio-10-sql-desde-python-y-pandas\">Ejercicio 10 \u00b7 SQL desde Python y Pandas</h2>\n<span class=\"paragraph\"><em>Nivel: integrador \u00b7 Cap\u00edtulo 1.6 \u00b7 secciones 10.1, 10.2, 11 y 13.1</em></span>\n<span class=\"paragraph\">Cuando un valor lo escribe otra persona (una ciudad en un formulario, por\nejemplo), <strong>no se pega</strong> dentro del SQL: se pasa aparte, como <strong>par\u00e1metro</strong>.</span>\n<span class=\"paragraph\"><strong>Se pide:</strong></span>\n<ol>\n<li>Escribe una funci\u00f3n <code>pedidos_de(ciudad)</code> que devuelva <code>id_pedido</code> y <code>total</code>\n   de los pedidos de esa ciudad, ordenados por <code>id_pedido</code>. Pasa la ciudad como\n   par\u00e1metro: escribe <code>?</code> en la consulta y da <code>(ciudad,)</code> como segundo\n   argumento de <code>consultar</code>. Pru\u00e9bala con <code>'Sevilla'</code>.</li>\n<li>La celda trae una consulta <strong>mal hecha</strong> que pega el texto del usuario dentro\n   del SQL. Ejec\u00fatala y despu\u00e9s llama a <code>pedidos_de(texto_malicioso)</code>. Compara\n   cu\u00e1ntas filas devuelve cada una (usa <code>len()</code>).</li>\n<li>Ejecuta con <code>con.execute(...)</code> una consulta que devuelva <code>id_pedido</code> y\n   <code>total</code> de todos los pedidos, de mayor a menor total. Muestra el primero con\n   <code>fetchone()</code>, los dos siguientes con <code>fetchmany(2)</code> y <strong>cu\u00e1ntos quedan</strong> con\n   <code>fetchall()</code>.</li>\n<li>Con SQL, obt\u00e9n <code>mes</code> e <code>ingresos</code> (suma de <code>total</code>) por mes, ordenado por\n   mes, en un DataFrame <code>por_mes</code>. Con <strong>Pandas</strong>, a\u00f1ade la columna\n   <code>variacion_pct</code>: el cambio respecto al mes anterior, en % y con 1 decimal\n   (usa <code>pct_change()</code>).</li>\n<li>Calcula los ingresos por ciudad de dos formas: con <code>GROUP BY</code> en SQL y con\n   <code>groupby</code> de <strong>Pandas</strong> sobre el resultado de <code>SELECT * FROM pedidos</code>.\n   Comprueba con <code>assert</code> que las cifras coinciden.</li>\n</ol>\n<span class=\"paragraph\">En \u00abTu respuesta\u00bb: \u00bfpor qu\u00e9 la consulta mal hecha devuelve todos los pedidos?\n\u00bfPor qu\u00e9 <code>fetchmany(2)</code> no repite el primer pedido? \u00bfPor qu\u00e9 <code>variacion_pct</code>\nest\u00e1 vac\u00eda en el primer mes?</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "5b55ab58f1569d7ea780453d2740fde3",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stdout",
+          "text": "SELECT id_pedido, total FROM pedidos WHERE ciudad = 'Madrid' OR '1'='1'\nFilas con la consulta insegura: 16\n  id_pedido  total\n0     P-002  180.0\n1     P-006   90.0\n2     P-009   40.0\n3     P-014   30.0\n4     P-015  150.0\nFilas con el par\u00e1metro: 0\nEmpty DataFrame\nColumns: [id_pedido, total]\nIndex: []\nPrimero: ('P-007', 360.0)\nDos siguientes: [('P-002', 180.0), ('P-011', 170.0)]\nCu\u00e1ntos quedan: 13\nRestantes: [('P-015', 150.0), ('P-013', 135.0), ('P-004', 120.0), ('P-016', 100.0), ('P-006', 90.0), ('P-005', 75.0), ('P-010', 75.0), ('P-003', 60.0), ('P-008', 60.0), ('P-012', 60.0), ('P-001', 45.0), ('P-009', 40.0), ('P-014', 30.0)]\n  mes  ingresos  variacion_pct\n0  01     285.0            NaN\n1  02     645.0          126.3\n2  03     345.0          -46.5\n3  04     375.0            8.7\n4  05     100.0          -73.3\n     ciudad  ingresos\n0    Madrid     735.0\n1   Sevilla     490.0\n2  Valencia     525.0\n     ciudad  ingresos\n0    Madrid     735.0\n1   Sevilla     490.0\n2  Valencia     525.0\n",
+          "mimetype": "text/plain"
+        }
+      ]
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "4cd663a9a83bb2c1452005bf1e2a2efe",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\"><strong>Tu respuesta</strong></span>\n<span class=\"paragraph\">La consulta insegura termina formando ciudad = 'Madrid' OR '1'='1': la segunda parte siempre es verdadera, por eso devuelve todos los pedidos. fetchmany(2) toma los dos registros siguientes despu\u00e9s de fetchone(), sin volver al principio, as\u00ed que no repite el primero. variacion_pct est\u00e1 vac\u00eda en el primer mes porque pct_change necesita un mes anterior para calcular el cambio.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlCL",
+      "code_hash": "9d6afe846d53935b5e4cb27c5bff827d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><hr />\n<h2 id=\"antes-de-entregar\">Antes de entregar</h2>\n<ul class=\"task-list\">\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He rellenado <code>alumno</code> al principio.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> No queda ninguna celda con error.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He escrito la respuesta en todas las celdas \u00abTu respuesta\u00bb.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> Mis columnas tienen los nombres que pide el enunciado.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He ordenado los resultados como se pide.</li>\n<li class=\"task-list-item\"><input type=\"checkbox\" disabled/> He comprobado el n\u00famero de filas de cada <code>JOIN</code>.</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
